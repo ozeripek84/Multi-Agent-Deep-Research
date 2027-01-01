@@ -1,0 +1,560 @@
+{
+ "towns": {
+  "Alderwick": {
+   "operator": "Norvane Transit",
+   "planned": 24,
+   "service": 22,
+   "cost_plan": 14.0,
+   "cost_final": 15.6,
+   "start_plan": "March 2024",
+   "start_real": "June 2024",
+   "winter": 168,
+   "charging": "depot",
+   "late": "the grid connection came late",
+   "subsidy": 45,
+   "decision": "expand"
+  },
+  "Brackmere": {
+   "operator": "Helmsby Lines",
+   "planned": 40,
+   "service": 31,
+   "cost_plan": 23.5,
+   "cost_final": 27.9,
+   "start_plan": "January 2024",
+   "start_real": "September 2024",
+   "winter": 141,
+   "charging": "stops",
+   "late": "chargers at the stops failed the safety test",
+   "subsidy": 50,
+   "decision": "pause"
+  },
+  "Corrin Bay": {
+   "operator": "Seaway Mobility",
+   "planned": 18,
+   "service": 18,
+   "cost_plan": 10.8,
+   "cost_final": 10.2,
+   "start_plan": "May 2024",
+   "start_real": "May 2024",
+   "winter": 176,
+   "charging": "depot",
+   "late": "",
+   "subsidy": 40,
+   "decision": "expand"
+  },
+  "Dunmarsh": {
+   "operator": "Norvane Transit",
+   "planned": 30,
+   "service": 26,
+   "cost_plan": 18.0,
+   "cost_final": 21.4,
+   "start_plan": "April 2024",
+   "start_real": "November 2024",
+   "winter": 133,
+   "charging": "depot",
+   "late": "a fault in the battery cooling had to be repaired",
+   "subsidy": 55,
+   "decision": "pause"
+  },
+  "Elverton": {
+   "operator": "Quill & Dale",
+   "planned": 12,
+   "service": 12,
+   "cost_plan": 7.1,
+   "cost_final": 7.9,
+   "start_plan": "August 2024",
+   "start_real": "October 2024",
+   "winter": 159,
+   "charging": "stops",
+   "late": "there were not enough trained drivers",
+   "subsidy": 35,
+   "decision": "keep"
+  },
+  "Farrowgate": {
+   "operator": "Helmsby Lines",
+   "planned": 36,
+   "service": 34,
+   "cost_plan": 21.0,
+   "cost_final": 22.3,
+   "start_plan": "February 2024",
+   "start_real": "April 2024",
+   "winter": 182,
+   "charging": "depot",
+   "late": "the new depot roof was finished late",
+   "subsidy": 48,
+   "decision": "expand"
+  },
+  "Glenhollow": {
+   "operator": "Tarnside Buses",
+   "planned": 15,
+   "service": 9,
+   "cost_plan": 9.4,
+   "cost_final": null,
+   "start_plan": "June 2024",
+   "start_real": "February 2025",
+   "winter": 118,
+   "charging": "stops",
+   "late": "the supplier delivered the buses late",
+   "subsidy": 60,
+   "decision": "stop"
+  },
+  "Harrowby": {
+   "operator": "Seaway Mobility",
+   "planned": 28,
+   "service": 27,
+   "cost_plan": 16.5,
+   "cost_final": 17.0,
+   "start_plan": "March 2024",
+   "start_real": "May 2024",
+   "winter": 164,
+   "charging": "stops",
+   "late": "roadworks blocked two charging sites",
+   "subsidy": 42,
+   "decision": "keep"
+  },
+  "Islebrook": {
+   "operator": "Quill & Dale",
+   "planned": 20,
+   "service": 20,
+   "cost_plan": 12.2,
+   "cost_final": 11.9,
+   "start_plan": "July 2024",
+   "start_real": "July 2024",
+   "winter": 171,
+   "charging": "depot",
+   "late": "",
+   "subsidy": 38,
+   "decision": "expand"
+  },
+  "Kestrel Point": {
+   "operator": "Tarnside Buses",
+   "planned": 10,
+   "service": 8,
+   "cost_plan": 6.3,
+   "cost_final": 7.4,
+   "start_plan": "September 2024",
+   "start_real": "January 2025",
+   "winter": 126,
+   "charging": "depot",
+   "late": "sea salt damaged the charging plugs",
+   "subsidy": 52,
+   "decision": "pause"
+  },
+  "Larkford": {
+   "operator": "Norvane Transit",
+   "planned": 33,
+   "service": 33,
+   "cost_plan": 19.8,
+   "cost_final": 20.6,
+   "start_plan": "January 2024",
+   "start_real": "March 2024",
+   "winter": 187,
+   "charging": "stops",
+   "late": "the software for the timetable was not ready",
+   "subsidy": 44,
+   "decision": "expand"
+  },
+  "Mossbridge": {
+   "operator": "Harbour & Hill",
+   "planned": 22,
+   "service": 19,
+   "cost_plan": 13.1,
+   "cost_final": 14.8,
+   "start_plan": "May 2024",
+   "start_real": "December 2024",
+   "winter": null,
+   "charging": "depot",
+   "late": "a court case about the contract took months",
+   "subsidy": 47,
+   "decision": "keep"
+  }
+ },
+ "documents": {
+  "Glenhollow": [
+   {
+    "id": "D01",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D24",
+    "kind": "audit notice",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D39",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D59",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D72",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   }
+  ],
+  "Islebrook": [
+   {
+    "id": "D02",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D34",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D35",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D56",
+    "kind": "council minutes",
+    "date": "2026-05-13"
+   },
+   {
+    "id": "D70",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D71",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   }
+  ],
+  "Brackmere": [
+   {
+    "id": "D03",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D04",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D07",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D13",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D61",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D66",
+    "kind": "correction",
+    "date": "2025-11-20"
+   }
+  ],
+  "Elverton": [
+   {
+    "id": "D05",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D36",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D37",
+    "kind": "council minutes",
+    "date": "2026-05-13"
+   },
+   {
+    "id": "D40",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D42",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D45",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   }
+  ],
+  "Larkford": [
+   {
+    "id": "D06",
+    "kind": "correction",
+    "date": "2025-11-20"
+   },
+   {
+    "id": "D12",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D22",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D44",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D51",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D64",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   }
+  ],
+  "Kestrel Point": [
+   {
+    "id": "D08",
+    "kind": "correction",
+    "date": "2025-11-20"
+   },
+   {
+    "id": "D23",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D28",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D41",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D43",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D63",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   }
+  ],
+  "Harrowby": [
+   {
+    "id": "D09",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D11",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D47",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D48",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D60",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   }
+  ],
+  "Corrin Bay": [
+   {
+    "id": "D10",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D19",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D58",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D68",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D69",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   }
+  ],
+  "Alderwick": [
+   {
+    "id": "D14",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D16",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D32",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D53",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D67",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   }
+  ],
+  "Mossbridge": [
+   {
+    "id": "D15",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D21",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D25",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D29",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D31",
+    "kind": "press release",
+    "date": "2023-06-12"
+   }
+  ],
+  "Dunmarsh": [
+   {
+    "id": "D17",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D26",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D27",
+    "kind": "council minutes",
+    "date": "2026-05-13"
+   },
+   {
+    "id": "D33",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D46",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D49",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   }
+  ],
+  "Farrowgate": [
+   {
+    "id": "D18",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D20",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D55",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D57",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D62",
+    "kind": "press release",
+    "date": "2023-06-12"
+   }
+  ],
+  "general": [
+   {
+    "id": "D30",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D38",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D50",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D52",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D54",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D65",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   }
+  ]
+ }
+}
