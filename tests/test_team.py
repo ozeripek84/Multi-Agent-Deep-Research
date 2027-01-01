@@ -1,101 +1,95 @@
 from research_team import library
-from research_team.team import Place, find_problems, left_out, problem_of
+from research_team.team import Place, find_problems, honest, keys, left_out, problem_of, question_for
 
 ASK = "What did the programmes of Alderwick and Glenhollow cost?"
 BOTH = ["Alderwick", "Glenhollow"]
-COST = "15.6 million pounds"
+COST = "It cost 15.6 million pounds."
+WRONG = "The final cost was 9 million pounds."
 
 
-def test_code_makes_one_question_of_each_place_and_fact(team, audit):
-    answers = {"cost: Alderwick": [(COST, *audit)]}
-    out, model = team(ASK, BOTH, ["cost"], answers, [f"Alderwick cost {COST} [{audit[0]}]."])
-    assert [n["goal"] for n in out["notes"]] == ["cost: Alderwick", "cost: Glenhollow"]
-    assert out["gaps"] == ["cost: Glenhollow"] and out["problems"] == []
+def test_code_makes_one_question_for_each_place(team, audit):
+    out, model = team(ASK, BOTH, {"Alderwick": [[(COST, *audit)]]}, [f"Alderwick cost 15.6 [{audit[0]}]."])
+    asked = [f"What did the programmes of {town} cost?" for town in BOTH]
+    assert [n["goal"] for n in out["notes"]] == asked
+    assert out["gaps"] == asked[1:] and out["problems"] == []
     written = model.seen[-1][1]
     assert "15.6" in written and "did not find" in written
 
 
+def test_a_list_of_names_becomes_one_name():
+    names = ["A-Town", "B", "Corrin Bay"]
+    assert question_for("B", names, "What did A-Town, B and Corrin Bay cost?") == "What did B cost?"
+    assert question_for("B", names, "How far in A-Town and in Corrin Bay?") == "How far in B?"
+    assert question_for("B", names, "Who buys more: A-Town, B, or Corrin Bay?") == "Who buys more: B?"
+
+
 def test_a_researcher_sees_only_their_own_question(team):
-    _, model = team(ASK, BOTH, ["cost"], {}, ["Not known."])
-    asked = [text for kind, text in model.seen if kind == "Answer"]
+    _, model = team(ASK, BOTH, {}, ["Not known."])
+    asked = [text for kind, text in model.seen if kind == "Notes"]
     assert asked and all(ASK not in text for text in asked)
 
 
 def test_an_invented_quote_never_reaches_the_writer(team, audit):
-    bad = ("9 million pounds", audit[0], "The final cost was 9 million pounds.")
-    out, model = team(
-        ASK, ["Alderwick"], ["cost"], {"cost: Alderwick": [bad, (COST, *audit)]}, [f"Alderwick 15.6 [{audit[0]}]"]
-    )
+    notes = {"Alderwick": [[("9 million", audit[0], WRONG)], [(COST, *audit)]]}
+    out, model = team(ASK, ["Alderwick"], notes, [f"Alderwick 15.6 [{audit[0]}]"])
     assert [b["why"] for b in out["bad"]] == ["the quote is not in the document"]
     assert "9 million" not in model.seen[-1][1] and "15.6" in model.seen[-1][1]
 
 
 def test_without_the_check_the_invented_quote_gets_through(team, audit):
-    bad = ("9 million pounds", audit[0], "The final cost was 9 million pounds.")
-    out, model = team(ASK, ["Alderwick"], ["cost"], {"cost: Alderwick": [bad]}, ["9 million"], verify=False)
+    notes = {"Alderwick": [[("9 million", audit[0], WRONG)]]}
+    out, model = team(ASK, ["Alderwick"], notes, ["9 million"], verify=False)
     assert "9 million" in model.seen[-1][1] and out["bad"] == []
 
 
 def test_a_hidden_name_is_found_first(team, audit):
-    place = Place(
-        name="Alderwick",
-        source=audit[0],
-        quote="The audit office checked all invoices of the electric bus programme in Alderwick.",
-    )
-    out, _ = team(
-        "What did the town with the audit pay?",
-        [],
-        ["cost"],
-        {"cost: Alderwick": [(COST, *audit)]},
-        [f"Alderwick, 15.6 [{audit[0]}]"],
-        clue="the town with the audit",
-        places=[place],
-    )
+    proof = "The audit office checked all invoices of the electric bus programme in Alderwick."
+    place = Place(name="Alderwick", source=audit[0], quote=proof)
+    ask, clue = "What did the town with the checked invoices pay?", "audit office checked all invoices Alderwick"
+    out, _ = team(ask, [], {"Alderwick": [[(COST, *audit)]]}, [f"Alderwick, 15.6 [{audit[0]}]"], clue, [place])
     assert [p["node"] for p in out["path"]] == ["plan", "find", "research", "check", "write", "proofread"]
     assert [f["place"] for f in out["good"]] == ["Alderwick", "Alderwick"] and out["gaps"] == []
 
 
-def test_no_name_found_means_nobody_is_sent_out(team):
-    out, _ = team("What did it cost?", [], ["cost"], {}, ["Not known."], clue="the town on the moon")
-    assert "notes" not in out or out["notes"] == []
-    assert out["gaps"] == ["the town on the moon"]
+def test_a_place_has_to_fit_the_company_in_the_question(team, audit):
+    place = Place(name="Alderwick", source=audit[0], quote=audit[1])  # the audit does not name the company
+    out, _ = team("What did Norvane Transit pay?", [], {}, ["Not known."], "run by Norvane Transit", [place])
+    assert out["places"] == [] and out["gaps"] == ["run by Norvane Transit"]
+
+
+def test_companies_in_a_question():
+    assert keys("Norvane Transit runs buses. What did it cost?", []) == ["Norvane Transit"]
+    assert keys("What did the towns served by Quill & Dale decide?", []) == ["Quill & Dale"]
+    assert keys("In which town was it late? What did Corrin Bay pay?", ["Corrin Bay"]) == []
 
 
 def test_a_name_that_is_not_in_the_question_is_ignored(team):
-    out, _ = team(ASK, ["Alderwick", "Atlantis"], ["cost"], {}, ["Not known."])
-    assert [n["goal"] for n in out["notes"]] == ["cost: Alderwick"]
+    out, _ = team(ASK, ["Alderwick", "Atlantis"], {}, ["Not known."])
+    assert [n["place"] for n in out["notes"]] == ["Alderwick"]
 
 
 def test_an_empty_plan_asks_the_question_itself(team):
-    out, _ = team(ASK, [], [], {}, ["Not known."])
-    assert [n["goal"] for n in out["notes"]] == [ASK]
+    out, _ = team("what did it cost?", [], {}, ["Not known."])
+    assert [n["goal"] for n in out["notes"]] == ["what did it cost?"]
 
 
 def test_a_bad_report_gets_one_second_chance(team, audit):
-    answers = {"cost: Alderwick": [(COST, *audit)]}
-    out, model = team(
-        ASK, ["Alderwick"], ["cost"], answers, ["It cost 17 [D99].", f"Alderwick cost 15.6 [{audit[0]}]."]
-    )
-    assert out["report"].startswith("Alderwick cost 15.6") and out["problems"] == []
+    reports = ["Alderwick paid 15.6 and 17 [D99].", f"Alderwick cost 15.6 [{audit[0]}]."]
+    out, model = team(ASK, ["Alderwick"], {"Alderwick": [[(COST, *audit)]]}, reports)
+    assert out["report"] == reports[1] and out["problems"] == []
     assert "17" in model.seen[-1][1] and "D99" in model.seen[-1][1]
 
 
 def test_what_the_writer_forgets_twice_is_put_under_the_report(team, audit):
-    answers = {"cost: Alderwick": [(COST, *audit)]}
-    out, _ = team(ASK, ["Alderwick"], ["cost"], answers, [f"All is well [{audit[0]}]."] * 2)
-    assert out["report"].endswith(f"- cost: Alderwick: {COST} [{audit[0]}]") and out["problems"] == []
+    notes = {"Alderwick": [[(COST, *audit)]]}
+    out, _ = team(ASK, ["Alderwick"], notes, [f"All is well [{audit[0]}]."] * 2)
+    assert out["report"].endswith(f"- Alderwick: {audit[1]} [{audit[0]}]") and out["problems"] == []
 
 
 def test_every_corrupted_finding_is_caught(audit):
     label, quote = audit
     docs = library.documents()
-    good = {
-        "claim": "It cost 15.6 million pounds.",
-        "value": "15.6",
-        "place": "Alderwick",
-        "source": label,
-        "quote": quote,
-    }
+    good = {"claim": COST, "place": "Alderwick", "source": label, "quote": quote}
     assert problem_of(good, docs) == ""
     other = next(d for d in docs if d != label)
     for change in (
@@ -105,15 +99,15 @@ def test_every_corrupted_finding_is_caught(audit):
         {"quote": "cost"},
         {"claim": "It cost 16.5 million pounds."},
         {"place": "Brackmere"},
-        {"value": "not known"},
     ):
         assert problem_of(good | change, docs), change
 
 
-def test_not_known_is_fine_if_the_document_says_so():
-    doc = next(d for d in library.documents().values() if d.kind == "audit notice")
-    told = {"claim": "not known", "value": "not known", "place": "Glenhollow", "source": doc.id}
-    assert problem_of(told | {"quote": "A date for the final report has not been set."}, library.documents()) == ""
+def test_a_claim_that_denies_its_own_quote_is_replaced_by_the_quote():
+    lasted = {"claim": "The range is not known.", "quote": "A full battery lasted for 133 km."}
+    assert honest(lasted)["claim"] == lasted["quote"]
+    unknown = {"claim": "The cost is not known.", "quote": "A date for the report has not been set."}
+    assert honest(unknown) == unknown
 
 
 def test_numbers_in_the_report_must_come_from_the_findings():
@@ -124,6 +118,6 @@ def test_numbers_in_the_report_must_come_from_the_findings():
 
 
 def test_a_forgotten_finding_is_seen():
-    good = [{"claim": "x", "place": "Dunmarsh", "value": "133 km", "source": "D69", "quote": "133 km"}]
-    assert left_out("Dunmarsh is not known [D69].", good) and left_out("133 km [D69]", good)
-    assert not left_out("Dunmarsh: 133 km [D69]", good)
+    good, tasks = [{"place": "Dunmarsh", "quote": "lasted for 133 km"}], [{"place": "Dunmarsh"}]
+    assert left_out("Dunmarsh is not known [D69].", tasks, good) and left_out("133 km [D69]", tasks, good)
+    assert not left_out("Dunmarsh: 133 km [D69]", tasks, good)

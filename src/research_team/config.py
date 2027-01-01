@@ -13,3 +13,4 @@ AT_ONCE = int(os.getenv("AT_ONCE", "2"))  # how many researchers may work at the
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 TOP_K = 5  # documents that one search returns
 MAX_TASKS = 8  # researchers per question
+MAX_SEARCHES = 2  # searches per researcher
