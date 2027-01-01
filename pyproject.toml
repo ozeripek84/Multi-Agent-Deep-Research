@@ -6,14 +6,12 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
-    "fastapi>=0.170",
     "fastembed>=0.10",
     "langchain>=1.7",
     "langchain-ollama>=1.2",
     "langgraph>=1.3",
     "numpy>=2.0",
     "pyyaml>=6.0",
-    "uvicorn>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -48,7 +46,6 @@ pythonpath = ["evals"]
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28",
     "langchain-anthropic>=1.0",
     "langchain-openai>=1.0",
     "pytest>=8",

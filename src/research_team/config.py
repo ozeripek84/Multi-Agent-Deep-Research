@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LIBRARY = Path(os.getenv("LIBRARY_DIR", ROOT / "data" / "library"))  # any folder of Markdown files
+LIBRARY = Path(os.getenv("LIBRARY_DIR") or ROOT / "data" / "library")  # any folder of Markdown files
 MODELS = Path(os.getenv("MODELS_DIR", ROOT / "models"))
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
