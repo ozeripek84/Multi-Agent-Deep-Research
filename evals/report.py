@@ -1,4 +1,4 @@
-"""Fills the tables in README.md from evals/results/test. With --check it only says whether they are current.
+"""Fills the tables in README.md from evals/results. With --check it only says whether they are current.
 
 uv run python evals/report.py
 """
@@ -20,11 +20,9 @@ NAMES = {
 REPEATS = (1, 2, 3)
 
 
-def load(system: str, seed: int) -> list[dict] | None:
-    """The rows of one run, whole or in parts that several runners measured."""
-    files = sorted((HERE / "results" / "test").glob(f"{system}__{seed}*.json"))
-    rows = [r for f in files for r in json.loads(f.read_text(encoding="utf-8"))["rows"]]
-    return sorted(rows, key=lambda r: r["id"]) or None
+def load(system: str, seed: int, exam: str = "exam2") -> list[dict] | None:
+    path = HERE / "results" / exam / f"{system}__{seed}.json"
+    return json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else None
 
 
 def interval(values: list[float]) -> tuple[float, float]:
@@ -73,6 +71,25 @@ def repeat_table() -> str:
     return "\n".join(out)
 
 
+def first_exam_table() -> str:
+    names = {"team_v1": "The team, first version", "team": "The team as it is now"} | {
+        s: NAMES[s] for s in ("single_agent", "one_search")
+    }
+    out = [
+        "| System | Complete, of 24 | In the repeats | Wrong facts | In the repeats | Seconds |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for system, name in names.items():
+        runs = [load(system, s, "exam1") for s in (0, *REPEATS)]
+        cells = []
+        for key in ("complete", "wrong"):
+            each = [str(total(run, key)) for run in runs if run]
+            cells += [each[0] if each else "", ", ".join(each[1:]) or "not run"]
+        seconds = statistics.median(r["seconds"] for r in runs[0] or [{"seconds": 0}])
+        out.append(f"| {name} | {' | '.join(cells)} | {seconds:,.0f} |")
+    return "\n".join(out)
+
+
 def kind_table() -> str:
     runs = {name: rows for s, name in NAMES.items() if (rows := load(s, 0))}
     kinds = list(dict.fromkeys(r["kind"] for r in next(iter(runs.values()))))
@@ -111,6 +128,7 @@ def main() -> None:
         "kinds": kind_table,
         "failures": failures,
         "caught": caught,
+        "first": first_exam_table,
     }
     for name, make in blocks.items():
         text = re.sub(

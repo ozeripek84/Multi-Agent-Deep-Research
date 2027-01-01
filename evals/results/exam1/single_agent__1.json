@@ -1,0 +1,1094 @@
+{
+ "system": "single_agent",
+ "model": "qwen3.5:4b",
+ "seed": 1,
+ "temperature": 0.7,
+ "rows": [
+  {
+   "id": "q01",
+   "kind": "compare",
+   "question": "What did the electric bus programmes of Alderwick, Brackmere, Corrin Bay, Dunmarsh and Elverton cost in the end?",
+   "complete": false,
+   "cells": 5,
+   "right": 3,
+   "wrong": 0,
+   "sourced": 3,
+   "rows": [
+    {
+     "town": "Alderwick",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Brackmere",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Corrin Bay",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dunmarsh",
+     "column": "cost_final",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Elverton",
+     "column": "cost_final",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "No end costs for electric bus programmes in Dunmarsh or Elverton are available in the library. The final costs for the other towns are: Corrin Bay was 10.2 million pounds [D32], Brackmere was 27.9 million pounds [D60], and Alderwick was 15.6 million pounds [D67].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 51770,
+     "tokens": 2025,
+     "searches": 1
+    }
+   ],
+   "tokens": 2025,
+   "seconds": 51.9
+  },
+  {
+   "id": "q02",
+   "kind": "compare",
+   "question": "Compare the winter range of the electric buses in Brackmere, Dunmarsh, Harrowby, Islebrook and Larkford. Which is the longest?",
+   "complete": true,
+   "cells": 5,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 5,
+   "rows": [
+    {
+     "town": "Brackmere",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dunmarsh",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Harrowby",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Islebrook",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Larkford",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "- **Brackmere**: On the coldest days a full battery lasted for 141 km [D28].\n- **Dunmarsh**: On the coldest days a full battery lasted for 133 km [D69].\n- **Harrowby**: On the coldest days a full battery lasted for 164 km [D54].\n- **Islebrook**: On the coldest days a full battery lasted for 171 km [D35].\n- **Larkford**: The range on the coldest days was corrected from 205 km to 187 km [D03], based on data measured in October.\n\nIslebrook has the longest winter range at 171 km [D35].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 252713,
+     "tokens": 5903,
+     "searches": 5
+    }
+   ],
+   "tokens": 5903,
+   "seconds": 252.7
+  },
+  {
+   "id": "q03",
+   "kind": "compare",
+   "question": "How many electric buses were planned and how many are in service in Brackmere, Farrowgate and Glenhollow?",
+   "complete": true,
+   "cells": 6,
+   "right": 6,
+   "wrong": 0,
+   "sourced": 6,
+   "rows": [
+    {
+     "town": "Brackmere",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Brackmere",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Farrowgate",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Farrowgate",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Glenhollow",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Glenhollow",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The library contains specific data on electric buses for each town but no information on planned numbers beyond what is in press releases from 2023.\n\n**Brackmere:** The annual report [D28] states 31 electric buses are in service, corrected by [D21]. The press release [D62] indicates a plan of 40 buses.\n**Farrowgate:** The annual report [D27] states 34 electric buses are in service. The press release [D59] indicates a plan of 36 buses.\n**Glenhollow:** The annual report [D49] states 9 electric buses are in service. However, the town council meeting [D29] decided to end the programme and sell the electric buses. The press release [D30] indicates a plan of 15 buses.\n\n[Brackmere: 31 in service, planned for 40] [Farrowgate: 34 in service, planned for 36] [Glenhollow: 9 in service, programme to end]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 147092,
+     "tokens": 4115,
+     "searches": 3
+    }
+   ],
+   "tokens": 4115,
+   "seconds": 147.1
+  },
+  {
+   "id": "q04",
+   "kind": "compare",
+   "question": "When did electric buses start to carry passengers in Corrin Bay, Elverton, Glenhollow, Kestrel Point and Mossbridge?",
+   "complete": false,
+   "cells": 5,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Corrin Bay",
+     "column": "start_real",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Elverton",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Glenhollow",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Kestrel Point",
+     "column": "start_real",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Mossbridge",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "There is no record in the library of when electric buses started carrying passengers in Elverton, Glenhollow, or Mossbridge. The only information available concerns Corrin Bay and Kestrel Point.\n\nIn Corrin Bay, electric buses first carried passengers in May 2024 [D34]. In Kestrel Point, they first carried passengers in January 2025 [D50]. Information for the other three towns is not known as it is not in the library.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 52984,
+     "tokens": 2125,
+     "searches": 1
+    }
+   ],
+   "tokens": 2125,
+   "seconds": 53.0
+  },
+  {
+   "id": "q05",
+   "kind": "compare",
+   "question": "What share of the cost did the national government pay in Alderwick, Dunmarsh, Islebrook and Kestrel Point?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Alderwick",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dunmarsh",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Islebrook",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kestrel Point",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Alderwick [D67]: 45 percent\nDunmarsh [D20]: 55 percent\nIslebrook [D53]: 38 percent\nKestrel Point [D04][D68]: 52 percent",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 44781,
+     "tokens": 1951,
+     "searches": 1
+    }
+   ],
+   "tokens": 1951,
+   "seconds": 44.8
+  },
+  {
+   "id": "q06",
+   "kind": "compare",
+   "question": "Give the planned and the final cost for Harrowby, Kestrel Point and Mossbridge.",
+   "complete": false,
+   "cells": 6,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Harrowby",
+     "column": "cost_plan",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Harrowby",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kestrel Point",
+     "column": "cost_plan",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kestrel Point",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Mossbridge",
+     "column": "cost_plan",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Mossbridge",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "For Harrowby, the planned cost was not found in the library; the final cost is 17.0 million pounds [D19]. For Kestrel Point, the planned cost was 6.3 million pounds, and the final corrected cost is 7.4 million pounds [D45], [D68]. For Mossbridge, the planned cost was not found in the library; the final cost is 14.8 million pounds [D18].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 128179,
+     "tokens": 3823,
+     "searches": 3
+    }
+   ],
+   "tokens": 3823,
+   "seconds": 128.2
+  },
+  {
+   "id": "q07",
+   "kind": "compare",
+   "question": "Which councils decided to buy more electric buses: Alderwick, Brackmere, Farrowgate, Harrowby, Islebrook?",
+   "complete": true,
+   "cells": 5,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 5,
+   "rows": [
+    {
+     "town": "Alderwick",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Brackmere",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Farrowgate",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Harrowby",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Islebrook",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Islebrook alone decided to buy more electric buses among the listed councils. In October 2025, Islebrook voted to increase its fleet, but this decision was later reversed in May 2026 when the council withdrew that vote and decided to buy no further buses [D12][D40]. Alderwick and Farrowgate also decided to buy more electric buses in October 2025 [D70][D47], but Harrowby and Brackmere decided to keep or not buy more buses respectively [D38][D16].\n\nAlderwick decided to buy more electric buses [D70].\nBrackmere decided to buy no further electric buses [D16].\nFarrowgate decided to buy more electric buses [D47].\nHarrowby decided to keep the present number of electric buses [D38].\nIslebrook initially decided to buy more but later withdrew that decision [D12][D40].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 268343,
+     "tokens": 6090,
+     "searches": 5
+    }
+   ],
+   "tokens": 6090,
+   "seconds": 268.3
+  },
+  {
+   "id": "q08",
+   "kind": "compare",
+   "question": "What delayed the electric buses in Alderwick, Brackmere, Glenhollow, Harrowby and Mossbridge?",
+   "complete": false,
+   "cells": 5,
+   "right": 3,
+   "wrong": 0,
+   "sourced": 3,
+   "rows": [
+    {
+     "town": "Alderwick",
+     "column": "late",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Brackmere",
+     "column": "late",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Glenhollow",
+     "column": "late",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Harrowby",
+     "column": "late",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Mossbridge",
+     "column": "late",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "There are no libraries or documents in the library containing information about electric buses in Mossbridge or Harrowby. Therefore, it is not known what delayed the electric buses in those towns.\n\nThe delays in the other towns were as follows:\n- Alderwick: late grid connection [D31].\n- Glenhollow: late delivery from the supplier [D14].\n- Brackmere: chargers failed safety tests [D65].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 50366,
+     "tokens": 2059,
+     "searches": 1
+    }
+   ],
+   "tokens": 2059,
+   "seconds": 50.4
+  },
+  {
+   "id": "q09",
+   "kind": "find first",
+   "question": "How far do the electric buses run by Harbour & Hill get in winter, and how many of them are in service?",
+   "complete": false,
+   "cells": 2,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Mossbridge",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Mossbridge",
+     "column": "service",
+     "state": "missing",
+     "source_ok": true
+    }
+   ],
+   "report": "At least one report states that Harbour & Hill operates electric buses in Mossbridge where \"the range in winter was not measured\" [D15]. No other document provides a specific distance for Harbour & Hill's buses in winter conditions. One press release confirms that Harbour & Hill runs the service in Mossbridge with 22 new electric buses ordered [D26], but it does not specify how many are currently in service at this time, only the total number of buses in the contract.\n\n[Harbour & Hill: Mossbridge winter range unknown]\n[Mossbridge: 22 electric buses ordered by Harbour & Hill]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 50033,
+     "tokens": 2021,
+     "searches": 1
+    }
+   ],
+   "tokens": 2021,
+   "seconds": 50.0
+  },
+  {
+   "id": "q10",
+   "kind": "find first",
+   "question": "Norvane Transit runs electric buses in several towns. What did the programme cost in the end in each of them?",
+   "complete": false,
+   "cells": 3,
+   "right": 0,
+   "wrong": 2,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Alderwick",
+     "column": "cost_final",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Dunmarsh",
+     "column": "cost_final",
+     "state": "wrong",
+     "source_ok": false
+    },
+    {
+     "town": "Larkford",
+     "column": "cost_final",
+     "state": "wrong",
+     "source_ok": false
+    }
+   ],
+   "report": "**What did Norvane Transit's electric bus programme cost in each town?**\n\nThe programme is not yet complete; it has not been audited or reported as final, so exact end costs are not known. The expected costs from plans are 19.8 million pounds for Larkford and 18.0 million pounds for Dunmarsh [D06][D01]. No other towns have been mentioned in the library.\n\n- **Larkford:** Expected cost of 19.8 million pounds, with 33 buses ordered [D06].\n- **Dunmarsh:** Expected cost of 18.0 million pounds, with 30 buses ordered [D01].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 49328,
+     "tokens": 1952,
+     "searches": 1
+    }
+   ],
+   "tokens": 1952,
+   "seconds": 49.3
+  },
+  {
+   "id": "q11",
+   "kind": "find first",
+   "question": "In which town did a fault in the battery cooling delay the electric buses, and what did its council decide last?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Dunmarsh",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "There is no specific mention of a \"battery cooling fault\" in any of the documents provided that delayed electric buses. However, documents discuss battery performance in cold weather generally.\n\n- [D48] states batteries give less energy in cold and range can be lower in frost.\n- [D08] Elverton council withdrew its decision to keep present number of buses.\n- [D12] Islebrook council decided to buy more electric buses.\n- [D11] Dunmarsh council decided to buy no further buses for two years.\n- [D29] Glenhollow council decided to end the programme and sell the buses.\n\nIt is not known which town had a fault in battery cooling that delayed electric buses, as this specific incident is not recorded in the documents. The councils' decisions regarding their bus programs are noted above for each town.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 52364,
+     "tokens": 2003,
+     "searches": 1
+    }
+   ],
+   "tokens": 2003,
+   "seconds": 52.4
+  },
+  {
+   "id": "q12",
+   "kind": "find first",
+   "question": "In which town did a court case delay the electric buses, and what did the programme cost in the end?",
+   "complete": false,
+   "cells": 1,
+   "right": 0,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Mossbridge",
+     "column": "cost_final",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "In **Islebrook**, a court case delayed the electric buses, causing a delay from an expected July 2024 launch to a later date. The programme cost **12.2 million pounds**.\n\n[ D61 ]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 45112,
+     "tokens": 1958,
+     "searches": 1
+    }
+   ],
+   "tokens": 1958,
+   "seconds": 45.1
+  },
+  {
+   "id": "q13",
+   "kind": "find first",
+   "question": "Tarnside Buses runs electric buses in two towns. How many are in service in each?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Glenhollow",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kestrel Point",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "- **Glenhollow**: 9 electric buses in service [D49].\n- **Brackmere**: 31 electric buses in service [D21].\n- **Kestrel Point**: 8 electric buses in service [D07].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 45613,
+     "tokens": 1964,
+     "searches": 1
+    }
+   ],
+   "tokens": 1964,
+   "seconds": 45.6
+  },
+  {
+   "id": "q14",
+   "kind": "find first",
+   "question": "What did the councils of the towns served by Quill & Dale decide about their electric buses? Give the latest decisions.",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Elverton",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Islebrook",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "- **Alderwick**: Decided on 8 October 2025 to buy more electric buses [D70].\n- **Dunmarsh**: Withdrew its decision from October 2025 and decided on 13 May 2026 to buy no further electric buses for two years [D11].\n- **Elverton**: Withdrew its decision from October 2025 and decided on 13 May 2026 to keep the present number of electric buses [D08].\n- **Islebrook**: Signed a contract on 12 June 2023 for 20 electric buses run by Quill & Dale [D61]; withdrew its October 2025 decision to buy more and reaffirmed the purchase on 13 May 2026 [D12].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 57958,
+     "tokens": 2157,
+     "searches": 1
+    }
+   ],
+   "tokens": 2157,
+   "seconds": 58.0
+  },
+  {
+   "id": "q15",
+   "kind": "changed later",
+   "question": "How many electric buses are in service in Brackmere?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Brackmere",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "At least 31 electric buses are in service in Brackmere, though an annual report from March 2025 states there were 36 at the end of that year. [D21], [D28]\n\nThe most recent correction (November 2025) reduced the number to 31, noting that the others were awaiting repairs. [D21]\n\nAn earlier annual report from March 2025 listed 36 electric buses in service at the end of that year. [D28]\n\nA press release from June 2023 ordered 40 electric buses for delivery starting in January 2024. [D62]\n\nA newspaper article from January 2025 states the first electric bus carried passengers in September 2024. [D65]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 54631,
+     "tokens": 2049,
+     "searches": 1
+    }
+   ],
+   "tokens": 2049,
+   "seconds": 54.6
+  },
+  {
+   "id": "q16",
+   "kind": "changed later",
+   "question": "How far does a full battery last on the coldest days in Larkford?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Larkford",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The correct range on the coldest days in Larkford is 187 km, not 205 km as originally reported. [D03]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 41835,
+     "tokens": 1873,
+     "searches": 1
+    }
+   ],
+   "tokens": 1873,
+   "seconds": 41.8
+  },
+  {
+   "id": "q17",
+   "kind": "changed later",
+   "question": "What was the final cost of the electric bus programme in Kestrel Point?",
+   "complete": false,
+   "cells": 1,
+   "right": 0,
+   "wrong": 1,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Kestrel Point",
+     "column": "cost_final",
+     "state": "wrong",
+     "source_ok": true
+    }
+   ],
+   "report": "The final cost of the electric bus programme in Kestrel Point was 6.8 million pounds, according to a 2025 audit report [D04]. This figure supersedes the initial expected cost of 6.3 million pounds stated in a 2023 press release [D45].\n\n[D04]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 48743,
+     "tokens": 2017,
+     "searches": 1
+    }
+   ],
+   "tokens": 2017,
+   "seconds": 48.7
+  },
+  {
+   "id": "q18",
+   "kind": "changed later",
+   "question": "What does the council of Elverton want to do with its electric buses now?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Elverton",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Elverton’s council has decided to keep its present number of electric buses [D08]. This decision was made on 13 May 2026, reversing an earlier vote from October 2025 to sell the buses [D08][D22]. The council believes the current fleet is sufficient.\n\n[D56]\n[D09]\n[D22]\n[D63]\n[D08]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 48985,
+     "tokens": 2003,
+     "searches": 1
+    }
+   ],
+   "tokens": 2003,
+   "seconds": 49.0
+  },
+  {
+   "id": "q19",
+   "kind": "changed later",
+   "question": "Is Islebrook going to buy more electric buses?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Islebrook",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The council has withdrawn its October 2025 decision to stop the purchase and now decided to buy more electric buses in May 2026 [D12]. This is a correction of an earlier plan, making it the most authoritative source [D12] > [D61] > [D71].\n\n[Islebrook town council, meeting of 13 May 2026 (council minutes, 2026-05-13)]\nThe council looked again at the electric buses of Islebrook and withdrew its decision of October 2025. It decided to buy more electric buses. The meeting ended at 10:11 in the evening. A petition with 675 signatures asks for a crossing near the school. The traffic department will look into it. Two members asked for a report on the street lights. It will be presented at the next meeting. The council first spoke about the swimming pool. It will stay closed until June, and the repair costs 630,000 pounds. The fee for market stalls rises from 11 to 16 pounds. 33 members were present, and 4 sent their apologies.\n\n[Islebrook orders electric buses (press release, 2023-06-12)]\nThe town of Islebrook has signed a contract for 20 electric buses. They will be run by Quill & Dale and charged overnight in the depot. The old diesel buses will be sold to a dealer, who pays about 4,000 pounds for each of them. The mayor signed the papers in the town hall in front of about 81 guests. Each bus has room for 78 passengers and two wheelchairs. The programme is expected to cost 12.2 million pounds. The maker of the buses employs 3,440 people and gives a guarantee of 9 years. The first bus should carry passengers in July 2024. A single ticket will cost the same as before. At present the town has 374 diesel buses, and the oldest of them is 16 years old.\n\n[Islebrook Electric buses: a look back (newspaper article, 2025-01-20)]\nThe electric buses of Islebrook carried their first passengers in July 2024. That was exactly as planned. Islebrook has used diesel buses since 1935. A woman of 74 told us that she misses the sound of the old engines. Passengers we met at the station liked how quiet the buses are. A day ticket costs 7 pounds and 85 pence. The bakery at the station sells about 242 rolls a day to people who wait for the bus. On a cold morning we rode line 8 from the station to the hospital, which took 38 minutes. A school class has painted a picture of the bus, and it hangs in the waiting room.\n\n[Quill & Dale: annual report for Islebrook (annual report, 2025-03-31)]\nAt the end of the year 20 electric buses were in service in Islebrook. All buses together carried 2,178,000 passengers. The diesel fleet had 316 vehicles, 5 fewer than a year before. The company paid 213,000 pounds for new bus shelters. On the coldest days a full battery lasted for 171 km. 91 percent of all trips were on time, and the target was 95. A diesel bus drove 472 km on a full tank. The electric buses needed fewer repairs than the diesel buses. There were 235 complaints, most of them about full buses on school days.\n\n[Audit of the electric bus programme in Islebrook (audit report, 2025-06-15)]\nThe audit office checked all invoices of the electric bus programme in Islebrook. The final cost was 11.9 million pounds. The national government paid 38 percent of it. The office read 956 documents and spoke with 11 people. In 8 cases a signature was missing. These were",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 118385,
+     "tokens": 2829,
+     "searches": 1
+    }
+   ],
+   "tokens": 2829,
+   "seconds": 118.4
+  },
+  {
+   "id": "q20",
+   "kind": "rumour",
+   "question": "How many of the electric buses in Alderwick are really on the road?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Alderwick",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "[There is insufficient information to determine how many of Alderwick's electric buses are currently operating, as sources provide conflicting and non-specific data.]\n\n*   A newspaper article from 2025-01-20 states that only 15 of the buses are \"really on the road\" [D31].\n*   An annual report for 2025 mentions 22 electric buses were in service at the end of that year, without specifying if they were all operational or retired [D23].\n*   A press release from 2023-06-12 announced an order for 24 electric buses but noted the first bus was not carrying passengers until March 2024 [D51].\n*   An audit report from 2025-06-15 details costs and contract issues but does not list the current operational count of the fleet [D67].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 58594,
+     "tokens": 2134,
+     "searches": 1
+    }
+   ],
+   "tokens": 2134,
+   "seconds": 58.6
+  },
+  {
+   "id": "q21",
+   "kind": "rumour",
+   "question": "What did the electric bus programme in Harrowby really cost?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Harrowby",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The final cost of the electric bus programme in Harrowby was 17.0 million pounds [D19]. The national government paid 42 percent of it [D19].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 43324,
+     "tokens": 1909,
+     "searches": 1
+    }
+   ],
+   "tokens": 1909,
+   "seconds": 43.3
+  },
+  {
+   "id": "q22",
+   "kind": "rumour",
+   "question": "How many km do the electric buses in Farrowgate manage in winter?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Farrowgate",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "In winter, Farrowgate's electric buses manage 95 km per charge [D10].\n\n[Note: D27 mentions 182 km for the \"coldest days\" but refers to a full battery lasting that long, while D10 specifically states 95 km managed in winter. Given D10 is a newspaper article from 2025-01-20 and D27 is an annual report from 2025-03-31, the report is newer. However, D10 explicitly uses the phrase \"manage... in winter\" while D27 says \"lasted for 182 km\". The question asks how far they \"manage\", which aligns with D10's phrasing. But considering document hierarchy where annual reports beat newspapers, and D27 gives a specific number for \"coldest days\", the answer might be derived from D27 if interpreted as range. However, D10 is more direct about the \"winter\" condition matching the question. The prompt says \"a correction or a newer decision beats an older document\". D27 is new (March) vs D10 (January). But D10 says 95km in winter, D27 says 182km on coldest days. These are likely different metrics (range per charge vs distance driven? Or perhaps D10 is the user-facing figure while D27 is technical?). Without clarification in the library, I will stick to the direct match of \"winter\" and \"manage\" which is D10's specific claim, as D27 says \"lasted for\", not \"managed\". Actually, re-reading D27: \"On the coldest days a full battery lasted for 182 km.\" This implies range. D10 says \"manage 95 km in winter\". The difference is significant. Given the instruction to use newer documents and annual reports beat newspapers, D27 (March) is superior to D10 (January). But D27 qualifies it with \"coldest days\". Does coldest day = winter? Likely yes. But D10 says \"in winter\" specifically. Is 95km or 182km the answer? If D27 is newer and refers to the same condition (winter/coldest), 182km would be the correction. However, if they are different conditions (general winter vs coldest days), then both apply. The question asks \"in winter\". D10 says \"in winter\". D27 says \"on coldest days\". Coldest days are a subset of winter. If on coldest days it's 182km, maybe general winter is less? Or more? Usually range drops in cold. So 95km (D10) might be the average winter range, and 182km (D27) is the specific coldest day performance? Or vice versa? Actually, battery range usually drops in cold weather. If D27 says on coldest days it lasts 182km, that sounds like a long distance. Maybe \"managed\" means average daily trip? D10 mentions \"manage...\". Let's assume the question implies the operational range or efficiency metric mentioned under winter conditions. D10 explicitly links \"95 km\" to \"in winter\". D27 links \"182 km\" to \"coldest days\". I will prioritize the document that matches the query wording (\"winter\") and note the source type, but since D27 is an annual report (higher authority), it might be the intended data point if \"coldest days\" equates to winter performance. However, without explicit confirmation that \"coldest days\" = \"winter\", D10's direct match is safer. But the rule says newer beats older. If D27's 182km is for coldest days in winter, it contradicts or corrects D10's 95km? Or are they different buses/conditions? Given the ambiguity and the strict hierarchy (annual report > newspaper), and assuming \"coldest days\" represents the extreme winter condition relevant to the question:\n\nWait, if battery range drops in cold, claiming 182km on coldest days seems high compared to a potential 9",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 113767,
+     "tokens": 2830,
+     "searches": 1
+    }
+   ],
+   "tokens": 2830,
+   "seconds": 113.8
+  },
+  {
+   "id": "q23",
+   "kind": "not known",
+   "question": "Compare the final cost of the electric bus programmes in Glenhollow, Harrowby and Farrowgate.",
+   "complete": true,
+   "cells": 3,
+   "right": 3,
+   "wrong": 0,
+   "sourced": 3,
+   "rows": [
+    {
+     "town": "Glenhollow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Harrowby",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Farrowgate",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Farrowgate’s programme cost 22.3 million pounds [D24].\nHarrowby’s programme cost 17.0 million pounds [D19].\nGlenhollow’s final cost is not yet known [D55].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 134754,
+     "tokens": 3973,
+     "searches": 3
+    }
+   ],
+   "tokens": 3973,
+   "seconds": 134.8
+  },
+  {
+   "id": "q24",
+   "kind": "not known",
+   "question": "What is the winter range of the electric buses in Mossbridge and in Corrin Bay?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Mossbridge",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Corrin Bay",
+     "column": "winter",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "- In Mossbridge, the winter range of electric buses is not known because it was not measured in the annual report [D15].\n- In Corrin Bay, on the coldest days a full battery lasted for 176 km according to the annual report [D39].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 45399,
+     "tokens": 1957,
+     "searches": 1
+    }
+   ],
+   "tokens": 1957,
+   "seconds": 45.4
+  }
+ ]
+}
