@@ -67,9 +67,7 @@ def main() -> None:
         print(f"{row['id']} {row['right']}/{row['cells']} right, {row['wrong']} wrong, {row['seconds']}s "
               f"{row['tokens']} tokens, rejected {len(row['bad'])} {row['error']}", flush=True)  # fmt: skip
         if not row["complete"]:
-            missed = [
-                f"{r['town']}/{r['column']}={r['state']}" for r in row["rows"] if r["state"] != "right"
-            ]
+            missed = [f"{r['town']}/{r['column']}={r['state']}" for r in row["rows"] if r["state"] != "right"]
             print("    ", missed, "|", repr(row["report"][:700]), flush=True)
 
     print(f"{args.system}: complete {sum(r['complete'] for r in rows)} of {len(rows)}, "

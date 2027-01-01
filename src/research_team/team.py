@@ -21,25 +21,28 @@ from research_team import config, library
 
 
 class Task(BaseModel):
-    goal: str = Field(description="one thing to find out, about one town or one subject")
+    goal: str = Field(description="the facts to find out about one town or one subject, with its name")
     search: str = Field(description="search words, with the name of the town or subject")
 
 
 class Plan(BaseModel):
     tasks: list[Task]
+    second_step: bool = Field(
+        default=False,
+        description="true only if the question describes a town without its name, so that the name has to be "
+        "found before the rest can be asked",
+    )
 
 
 class Finding(BaseModel):
-    claim: str = Field(
-        description="one short sentence that answers the goal, with the name of the town or subject"
-    )
+    claim: str = Field(description="one short sentence that answers the goal, with the name of the town or subject")
     source: str = Field(description="label of the document, for example D07")
     quote: str = Field(description="the sentence of that document that proves it, copied exactly")
 
 
 class Notes(BaseModel):
     findings: list[Finding]
-    missing: str = Field(description="what the goal asks for and no document says, or an empty text")
+    missing: str = Field(description="what no document says, in at most eight words. Empty if all was found")
     next_search: str = Field(description="better search words if something is missing, or an empty text")
 
 
@@ -51,6 +54,7 @@ class State(TypedDict, total=False):
     bad: list[dict]
     gaps: list[str]
     round: int
+    second_step: bool
     report: str
     problems: list[str]
     rewrites: int
@@ -60,7 +64,9 @@ class State(TypedDict, total=False):
 PLAN = """You lead a research team. Split the question into tasks for your researchers.
 
 - One task for each town or subject that the question names. At most {most} tasks.
-- If you must first find out which town is meant, make that the only task. You can send the team again.
+- A name in the question is a name. Do not ask who or what it is, ask for the facts about it.
+- If the question describes a town without its name, the only task is to find the name. You can send the
+  team again afterwards.
 - A researcher sees only their own task, so write every task so that it makes sense alone.
 - Do not answer the question."""
 
@@ -82,6 +88,7 @@ WRITE = """You write the report of a research team, from the findings and from n
 - If something that was asked for is not in the findings, say plainly that it is not known.
 - At most 200 words."""
 
+NOTHING = {"", "-", "no", "none", "nothing", "n/a", "null"}  # how models say that nothing is missing
 LABEL = re.compile(r"\bD\d+\b")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -126,9 +133,7 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
     shelf = documents or library.documents()
 
     def call(schema, system: str, user: str):
-        out = model.with_structured_output(schema, include_raw=True).invoke(
-            [("system", system), ("user", user)]
-        )
+        out = model.with_structured_output(schema, include_raw=True).invoke([("system", system), ("user", user)])
         return out["parsed"], _tokens(out["raw"])
 
     def line(node: str, started: float, tokens: int, **more) -> dict:
@@ -148,7 +153,10 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
         tasks = [t.model_dump() for t in found.tasks[: config.MAX_TASKS]] if found else []
         if not tasks and not again:
             tasks = [{"goal": state["question"], "search": state["question"]}]
-        return {"tasks": tasks, "round": again + 1} | line("plan", started, used, tasks=len(tasks))
+        second = bool(found and found.second_step and not again)
+        return {"tasks": tasks, "round": again + 1, "second_step": second} | line(
+            "plan", started, used, tasks=len(tasks)
+        )
 
     def research(job: dict) -> dict:
         """One researcher: search, read, write findings, and search once more if something is missing."""
@@ -166,6 +174,7 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
                 missing = job["goal"]
                 break
             findings, missing = [f.model_dump() for f in out.findings], out.missing.strip()
+            missing = "" if missing.lower().strip(".") in NOTHING else missing
             if not missing or not out.next_search.strip():
                 break
             query = out.next_search
@@ -196,9 +205,7 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
     def write(state: State) -> dict:
         started = time.perf_counter()
         # newest first, because a reader trusts what comes first
-        facts = sorted(
-            state["good"], key=lambda f: getattr(shelf.get(f["source"]), "date", ""), reverse=True
-        )
+        facts = sorted(state["good"], key=lambda f: getattr(shelf.get(f["source"]), "date", ""), reverse=True)
         lines = []
         for f in facts:
             doc = shelf.get(f["source"])
@@ -225,7 +232,9 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
         return [Send("research", t | {"round": state["round"]}) for t in state["tasks"]] or "write"
 
     def after_check(state: State) -> str:
-        return "plan" if state["round"] < config.MAX_ROUNDS else "write"
+        """Once more only if something is open. Code decides this, so a finished job is not done twice."""
+        open_ = state["second_step"] or state["gaps"]
+        return "plan" if open_ and state["round"] < config.MAX_ROUNDS else "write"
 
     def after_proofread(state: State) -> str:
         return "write" if state["problems"] and state["rewrites"] < 1 else END

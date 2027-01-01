@@ -28,9 +28,7 @@ def documents() -> dict[str, Document]:
     for path in sorted(config.LIBRARY.glob("*.md")):
         _, head, body = path.read_text(encoding="utf-8").split("---\n", 2)
         meta, (title, text) = yaml.safe_load(head), body.strip().split("\n", 1)
-        doc = Document(
-            meta.get("id", path.stem), str(meta["date"]), meta["kind"], title.lstrip("# "), text.strip()
-        )
+        doc = Document(meta.get("id", path.stem), str(meta["date"]), meta["kind"], title.lstrip("# "), text.strip())
         found[doc.id] = doc
     return found
 
@@ -57,9 +55,7 @@ class Index:
             tf = np.array([c.count(w) for c in self.counts])
             df = (tf > 0).sum()
             length = np.array([len(c) for c in self.counts]) / average
-            score += (
-                np.log(1 + (n - df + 0.5) / (df + 0.5)) * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * length))
-            )
+            score += np.log(1 + (n - df + 0.5) / (df + 0.5)) * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * length))
         return score
 
     def search(self, query: str, k: int = config.TOP_K) -> list[Document]:

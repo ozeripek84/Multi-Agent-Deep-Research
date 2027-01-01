@@ -29,7 +29,9 @@ T = {
     "Larkford": ("Norvane Transit", 33, 33, 19.8, 20.6, "January 2024", "March 2024", 187, "stops", "the software for the timetable was not ready", 44, "expand"),
     "Mossbridge": ("Harbour & Hill", 22, 19, 13.1, 14.8, "May 2024", "December 2024", None, "depot", "a court case about the contract took months", 47, "keep"),
 }  # fmt: skip
-KEYS = "operator planned service cost_plan cost_final start_plan start_real winter charging late subsidy decision".split()
+KEYS = (
+    "operator planned service cost_plan cost_final start_plan start_real winter charging late subsidy decision".split()
+)
 FACTS = {town: dict(zip(KEYS, row, strict=True)) for town, row in T.items()}
 # What changed after the first report: the later document is right.
 CORRECTED = {
@@ -211,10 +213,6 @@ for number, d in enumerate(docs, start=1):
     (out / f"{d['id']}.md").write_text(f"{head}# {d['title']}\n\n{d['text']}\n", encoding="utf-8")
 where = {}
 for d in docs:
-    where.setdefault(d["town"] or "general", []).append(
-        {"id": d["id"], "kind": d["kind"], "date": d["date"]}
-    )
-(HERE / "facts.json").write_text(
-    json.dumps({"towns": FACTS, "documents": where}, indent=1, ensure_ascii=False) + "\n"
-)
+    where.setdefault(d["town"] or "general", []).append({"id": d["id"], "kind": d["kind"], "date": d["date"]})
+(HERE / "facts.json").write_text(json.dumps({"towns": FACTS, "documents": where}, indent=1, ensure_ascii=False) + "\n")
 print(len(docs), "documents,", sum(len(d["text"].split()) for d in docs), "words")

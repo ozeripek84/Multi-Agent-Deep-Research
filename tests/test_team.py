@@ -23,9 +23,7 @@ def test_a_researcher_sees_only_their_own_task(team, audit):
     _, model = team(ASK, [list(notes)], notes, ["Not known."])
     for kind, text in model.seen:
         if kind == "Notes":
-            assert ASK not in text and not (
-                "Alderwick" in text.split("\n")[0] and "Glenhollow" in text[:40]
-            )
+            assert ASK not in text and not ("Alderwick" in text.split("\n")[0] and "Glenhollow" in text[:40])
 
 
 def test_an_invented_quote_never_reaches_the_writer(team, audit):
@@ -50,6 +48,13 @@ def test_the_lead_can_send_the_team_again(team, audit):
     out, _ = team(ASK, [["who"], ["cost"]], notes, [f"15.6 [{label}]"])
     assert [p["node"] for p in out["path"]].count("plan") == 2
     assert out["gaps"] == []  # the first gap was sent out again and is closed
+
+
+def test_a_finished_job_is_not_done_twice(team, audit):
+    label, quote = audit
+    notes = {"cost": ([("It cost 15.6 million pounds.", label, quote)], "None.")}
+    out, _ = team(ASK, [["cost"], ["cost"]], notes, [f"15.6 [{label}]"])
+    assert [p["node"] for p in out["path"]].count("plan") == 1 and out["gaps"] == []
 
 
 def test_the_lead_never_sends_it_a_third_time(team):
