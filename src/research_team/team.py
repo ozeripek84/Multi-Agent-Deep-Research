@@ -228,7 +228,10 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
             if places:
                 break
         names = list(dict.fromkeys(p["place"] for p in places))
-        return {"places": places, "tasks": tasks_for(names, state)} | line("find", started, used)
+        tasks = tasks_for(names, state) or [
+            {"place": "", "goal": state["question"]}
+        ]  # no name: one looks for all of it
+        return {"places": places, "tasks": tasks} | line("find", started, used)
 
     def research(task: dict) -> dict:
         """One researcher with one place: search, read, write findings. If code refuses them all, look further."""

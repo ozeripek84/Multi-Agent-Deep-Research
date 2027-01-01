@@ -54,7 +54,7 @@ def test_a_hidden_name_is_found_first(team, audit):
 def test_a_place_has_to_fit_the_company_in_the_question(team, audit):
     place = Place(name="Alderwick", source=audit[0], quote=audit[1])  # the audit does not name the company
     out, _ = team("What did Norvane Transit pay?", [], {}, ["Not known."], "run by Norvane Transit", [place])
-    assert out["places"] == [] and out["gaps"] == ["run by Norvane Transit"]
+    assert out["places"] == [] and out["tasks"] == [{"place": "", "goal": "What did Norvane Transit pay?"}]
 
 
 def test_companies_in_a_question():
