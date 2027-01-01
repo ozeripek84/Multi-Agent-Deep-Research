@@ -19,7 +19,7 @@ def _has(text: str, words: list[str]) -> bool:
 
 
 def parts(report: str, town: str, only_town: bool) -> str:
-    """The sentences about one town: those that name it, and those that follow until another town is named."""
+    """The sentences that name a town, and those that follow until another town is named."""
     if only_town:
         return report
     out, mine = [], False
