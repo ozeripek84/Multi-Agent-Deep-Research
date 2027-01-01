@@ -7,7 +7,8 @@ from questions import cells, world
 LABEL = re.compile(r"\bD\d+\b")
 UNKNOWN = re.compile(
     r"not (?:yet )?(?:been )?(?:known|available|reported|measured|published|set|stated|provided|found|say"
-    r"|determined|disclosed|specified|given|recorded|counted)|none (?:known|found|given)|unknown|unavailable|missing|delayed|n/a|can ?not"
+    r"|determined|disclosed|specified|given|recorded|counted)"
+    r"|none (?:known|found|given)|unknown|unavailable|missing|delayed|n/a|can ?not"
     r"|no (?:final|data|figure|information|record|documented|value)",
     re.I,
 )
