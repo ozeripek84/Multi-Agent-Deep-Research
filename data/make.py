@@ -46,23 +46,94 @@ DECIDED = {
     "stop": "to end the programme and sell the electric buses",
 }
 CHARGING = {"depot": "overnight in the depot", "stops": "with fast chargers at the end stops"}
-FILLER = [
-    "The town also renewed the signs at its bus stops.",
-    "Tickets cost the same on electric and diesel buses.",
-    "A survey of passengers is planned.",
-    "The website of the operator shows the timetable.",
-    "Several schools visited the depot.",
-    "The buses are painted in the colours of the town.",
-    "Two evening routes were merged at the same time.",
-    "The bus drivers received new uniforms.",
-]
+
+
+def n(low: int, high: int) -> int:
+    return dice.randint(low, high)
+
+
+def month() -> str:
+    return dice.choice(["January", "February", "March", "April", "May", "June", "October", "November"])
+
+
+def asides(kind: str, town: str) -> list[str]:
+    """What else stands in such a document: true, full of numbers, and no answer to any question."""
+    rest = {
+        "press release": [
+            f"At present the town has {n(210, 390)} diesel buses, and the oldest of them is {n(13, 19)} years old.",
+            f"The mayor signed the papers in the town hall in front of about {n(60, 90)} guests.",
+            f"Each bus has room for {n(70, 88)} passengers and two wheelchairs.",
+            f"The maker of the buses employs {n(1100, 4900):,} people and gives a guarantee of {n(6, 9)} years.",
+            "A single ticket will cost the same as before.",
+            f"The old diesel buses will be sold to a dealer, who pays about {n(3, 9)},000 pounds for each of them.",
+            f"Residents can see a first bus on the market square in {month()}.",
+        ],
+        "newspaper article": [
+            f"{town} has used diesel buses since 19{n(31, 58)}.",
+            f"On a cold morning we rode line {n(2, 9)} from the station to the hospital, which took {n(21, 39)} minutes.",
+            f"A woman of {n(66, 84)} told us that she misses the sound of the old engines.",
+            f"The bus drivers took a course of {n(3, 9)} days before they were allowed to drive.",
+            f"The bakery at the station sells about {n(210, 380)} rolls a day to people who wait for the bus.",
+            f"A day ticket costs {n(4, 7)} pounds and {n(10, 90)} pence.",
+            "A school class has painted a picture of the bus, and it hangs in the waiting room.",
+            f"The bridge on the way to the station will be closed for {n(3, 8)} weeks in summer.",
+        ],
+        "annual report": [
+            f"The diesel fleet had {n(210, 390)} vehicles, {n(3, 9)} fewer than a year before.",
+            f"All buses together carried {n(2, 8)},{n(100, 999)},000 passengers.",
+            f"{n(88, 94)} percent of all trips were on time, and the target was 95.",
+            f"A diesel bus drove {n(410, 590)} km on a full tank.",
+            f"The workshop hired {n(3, 9)} mechanics, and {n(2, 6)} retired.",
+            f"Income from tickets rose by {n(2, 7)} percent.",
+            f"There were {n(210, 690)} complaints, most of them about full buses on school days.",
+            f"The company paid {n(210, 480)},000 pounds for new bus shelters.",
+        ],
+        "audit": [
+            f"The office also looked at the repair of the town hall, which cost {n(210, 890)},000 pounds.",
+            f"The office read {n(410, 980)} documents and spoke with {n(8, 19)} people.",
+            f"In {n(3, 9)} cases a signature was missing. These were added later.",
+            f"The contract for the cleaning of the depot was not put out to tender. It is worth {n(21, 88)},000 pounds a year.",
+            f"The office recommends keeping all invoices for {n(8, 12)} years.",
+            f"The next audit deals with the swimming pool and begins in {month()}.",
+            "The head of the audit office thanks the staff of the town for their help.",
+        ],
+        "council minutes": [
+            f"{n(19, 33)} members were present, and {n(2, 5)} sent their apologies.",
+            f"The council first spoke about the swimming pool. It will stay closed until {month()}, and the repair costs {n(210, 890)},000 pounds.",
+            f"A petition with {n(410, 990)} signatures asks for a crossing near the school. The traffic department will look into it.",
+            f"The fee for market stalls rises from {n(11, 15)} to {n(16, 19)} pounds.",
+            "Two members asked for a report on the street lights. It will be presented at the next meeting.",
+            "The council decided to plant new trees along the river.",
+            f"The meeting ended at {n(8, 10)}:{n(10, 50)} in the evening.",
+        ],
+        "correction": [
+            f"The report was printed in {n(210, 890)} copies. New copies can be fetched from the town hall.",
+            "We thank the reader who wrote to us. All other figures in the report stay as they were.",
+            f"The telephone number of the press office has also changed. It is open on {n(3, 5)} days a week.",
+        ],
+    }["audit" if kind.startswith("audit") else kind]
+    return dice.sample(rest, min(6, len(rest)))
+
+
+TIED = (
+    "That was ",
+    "They will ",
+    "After a long ",
+    "It decided ",
+    "The national ",
+    "The final ",
+    "Several invoices",
+    "The vote ",
+)
 docs: list[dict] = []
 
 
 def add(town: str, kind: str, when: str, title: str, *sentences: str) -> None:
     body = [s for s in sentences if s]
-    for line in dice.sample(FILLER, 2):
-        body.insert(dice.randrange(1, len(body) + 1), line)
+    spare = asides(kind, town)
+    for line in spare:  # anywhere, but never between two sentences that belong together
+        places = [i for i in range(1, len(body) + 1) if i == len(body) or not body[i].startswith(TIED)]
+        body.insert(dice.choice(places), line)
     docs.append({"town": town, "kind": kind, "date": when, "title": title, "text": " ".join(body)})
 
 
@@ -127,15 +198,15 @@ for title, text in [
     ("Norvane Transit buys a rival", "Norvane Transit has bought a small coach company. The bus services for towns are not affected."),
     ("Helmsby Lines has a new director", "Helmsby Lines has a new director. She worked for a railway company before."),
 ]:  # fmt: skip
-    add("", "magazine", "2025-09-01", title, text)
+    docs.append({"town": "", "kind": "magazine", "date": "2025-09-01", "title": title, "text": text})
 
 dice.shuffle(docs)
 out = HERE / "library"
 out.mkdir(exist_ok=True)
 for old in out.glob("*.md"):
     old.unlink()
-for n, d in enumerate(docs, start=1):
-    d["id"] = f"D{n:02d}"
+for number, d in enumerate(docs, start=1):
+    d["id"] = f"D{number:02d}"
     head = f"---\nid: {d['id']}\ndate: {d['date']}\nkind: {d['kind']}\n---\n"
     (out / f"{d['id']}.md").write_text(f"{head}# {d['title']}\n\n{d['text']}\n", encoding="utf-8")
 where = {}

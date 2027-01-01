@@ -170,179 +170,78 @@
   }
  },
  "documents": {
-  "Glenhollow": [
+  "Dunmarsh": [
    {
     "id": "D01",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D24",
-    "kind": "audit notice",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D39",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D59",
     "kind": "press release",
     "date": "2023-06-12"
    },
    {
-    "id": "D72",
+    "id": "D11",
+    "kind": "council minutes",
+    "date": "2026-05-13"
+   },
+   {
+    "id": "D20",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D36",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D69",
     "kind": "annual report",
     "date": "2025-03-31"
+   },
+   {
+    "id": "D72",
+    "kind": "council minutes",
+    "date": "2025-10-08"
    }
   ],
-  "Islebrook": [
+  "Larkford": [
    {
     "id": "D02",
     "kind": "annual report",
     "date": "2025-03-31"
    },
    {
-    "id": "D34",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D35",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D56",
-    "kind": "council minutes",
-    "date": "2026-05-13"
-   },
-   {
-    "id": "D70",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D71",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   }
-  ],
-  "Brackmere": [
-   {
     "id": "D03",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D04",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D07",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D13",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D61",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D66",
     "kind": "correction",
     "date": "2025-11-20"
-   }
-  ],
-  "Elverton": [
-   {
-    "id": "D05",
-    "kind": "council minutes",
-    "date": "2025-10-08"
    },
    {
-    "id": "D36",
+    "id": "D06",
     "kind": "press release",
     "date": "2023-06-12"
+   },
+   {
+    "id": "D33",
+    "kind": "council minutes",
+    "date": "2025-10-08"
    },
    {
     "id": "D37",
-    "kind": "council minutes",
-    "date": "2026-05-13"
-   },
-   {
-    "id": "D40",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
+    "kind": "audit report",
+    "date": "2025-06-15"
    },
    {
     "id": "D42",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D45",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   }
-  ],
-  "Larkford": [
-   {
-    "id": "D06",
-    "kind": "correction",
-    "date": "2025-11-20"
-   },
-   {
-    "id": "D12",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D22",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D44",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D51",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D64",
     "kind": "newspaper article",
     "date": "2025-01-20"
    }
   ],
   "Kestrel Point": [
    {
-    "id": "D08",
-    "kind": "correction",
-    "date": "2025-11-20"
+    "id": "D04",
+    "kind": "audit report",
+    "date": "2025-06-15"
    },
    {
-    "id": "D23",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D28",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D41",
+    "id": "D07",
     "kind": "annual report",
     "date": "2025-03-31"
    },
@@ -352,191 +251,44 @@
     "date": "2025-10-08"
    },
    {
-    "id": "D63",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   }
-  ],
-  "Harrowby": [
-   {
-    "id": "D09",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D11",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D47",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D48",
+    "id": "D45",
     "kind": "press release",
     "date": "2023-06-12"
    },
    {
-    "id": "D60",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   }
-  ],
-  "Corrin Bay": [
-   {
-    "id": "D10",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D19",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D58",
+    "id": "D50",
     "kind": "newspaper article",
     "date": "2025-01-20"
    },
    {
     "id": "D68",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D69",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   }
-  ],
-  "Alderwick": [
-   {
-    "id": "D14",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D16",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D32",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D53",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D67",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   }
-  ],
-  "Mossbridge": [
-   {
-    "id": "D15",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D21",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D25",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D29",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D31",
-    "kind": "press release",
-    "date": "2023-06-12"
-   }
-  ],
-  "Dunmarsh": [
-   {
-    "id": "D17",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D26",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D27",
-    "kind": "council minutes",
-    "date": "2026-05-13"
-   },
-   {
-    "id": "D33",
-    "kind": "press release",
-    "date": "2023-06-12"
-   },
-   {
-    "id": "D46",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D49",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   }
-  ],
-  "Farrowgate": [
-   {
-    "id": "D18",
-    "kind": "newspaper article",
-    "date": "2025-01-20"
-   },
-   {
-    "id": "D20",
-    "kind": "council minutes",
-    "date": "2025-10-08"
-   },
-   {
-    "id": "D55",
-    "kind": "annual report",
-    "date": "2025-03-31"
-   },
-   {
-    "id": "D57",
-    "kind": "audit report",
-    "date": "2025-06-15"
-   },
-   {
-    "id": "D62",
-    "kind": "press release",
-    "date": "2023-06-12"
+    "kind": "correction",
+    "date": "2025-11-20"
    }
   ],
   "general": [
    {
-    "id": "D30",
+    "id": "D05",
     "kind": "magazine",
     "date": "2025-09-01"
    },
    {
-    "id": "D38",
+    "id": "D25",
     "kind": "magazine",
     "date": "2025-09-01"
    },
    {
-    "id": "D50",
+    "id": "D44",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D46",
+    "kind": "magazine",
+    "date": "2025-09-01"
+   },
+   {
+    "id": "D48",
     "kind": "magazine",
     "date": "2025-09-01"
    },
@@ -544,16 +296,264 @@
     "id": "D52",
     "kind": "magazine",
     "date": "2025-09-01"
+   }
+  ],
+  "Elverton": [
+   {
+    "id": "D08",
+    "kind": "council minutes",
+    "date": "2026-05-13"
    },
    {
-    "id": "D54",
-    "kind": "magazine",
-    "date": "2025-09-01"
+    "id": "D09",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D22",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D41",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D56",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D63",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   }
+  ],
+  "Farrowgate": [
+   {
+    "id": "D10",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D24",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D27",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D47",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D59",
+    "kind": "press release",
+    "date": "2023-06-12"
+   }
+  ],
+  "Islebrook": [
+   {
+    "id": "D12",
+    "kind": "council minutes",
+    "date": "2026-05-13"
+   },
+   {
+    "id": "D35",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D40",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D53",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D61",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D71",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   }
+  ],
+  "Mossbridge": [
+   {
+    "id": "D13",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D15",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D18",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D26",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D64",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   }
+  ],
+  "Glenhollow": [
+   {
+    "id": "D14",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D29",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D30",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D49",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D55",
+    "kind": "audit notice",
+    "date": "2025-06-15"
+   }
+  ],
+  "Brackmere": [
+   {
+    "id": "D16",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D21",
+    "kind": "correction",
+    "date": "2025-11-20"
+   },
+   {
+    "id": "D28",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D60",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D62",
+    "kind": "press release",
+    "date": "2023-06-12"
    },
    {
     "id": "D65",
-    "kind": "magazine",
-    "date": "2025-09-01"
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   }
+  ],
+  "Harrowby": [
+   {
+    "id": "D17",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D19",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D38",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   },
+   {
+    "id": "D54",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D66",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   }
+  ],
+  "Alderwick": [
+   {
+    "id": "D23",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D31",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D51",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D67",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D70",
+    "kind": "council minutes",
+    "date": "2025-10-08"
+   }
+  ],
+  "Corrin Bay": [
+   {
+    "id": "D32",
+    "kind": "audit report",
+    "date": "2025-06-15"
+   },
+   {
+    "id": "D34",
+    "kind": "newspaper article",
+    "date": "2025-01-20"
+   },
+   {
+    "id": "D39",
+    "kind": "annual report",
+    "date": "2025-03-31"
+   },
+   {
+    "id": "D57",
+    "kind": "press release",
+    "date": "2023-06-12"
+   },
+   {
+    "id": "D58",
+    "kind": "council minutes",
+    "date": "2025-10-08"
    }
   ]
  }
