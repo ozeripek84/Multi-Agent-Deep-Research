@@ -1,0 +1,531 @@
+{
+ "towns": {
+  "Ashcombe": {
+   "operator": "Pedalworks",
+   "planned": 240,
+   "service": 228,
+   "cost_plan": 1.8,
+   "cost_final": 2.1,
+   "start_real": "May 2025",
+   "rides": 610,
+   "late": "the docking stations were delivered without locks",
+   "subsidy": 30,
+   "decision": "pause"
+  },
+  "Birchley": {
+   "operator": "Roll On",
+   "planned": 160,
+   "service": 160,
+   "cost_plan": 1.2,
+   "cost_final": 1.3,
+   "start_real": "April 2025",
+   "rides": 485,
+   "late": "",
+   "subsidy": 25,
+   "decision": "expand"
+  },
+  "Cranmoor": {
+   "operator": "Pedalworks",
+   "planned": 320,
+   "service": 275,
+   "cost_plan": 2.6,
+   "cost_final": 3.4,
+   "start_real": "July 2025",
+   "rides": 540,
+   "late": "the app could not take payments",
+   "subsidy": 40,
+   "decision": "keep"
+  },
+  "Dellwater": {
+   "operator": "Free Wheel Union",
+   "planned": 90,
+   "service": 84,
+   "cost_plan": 0.7,
+   "cost_final": 0.8,
+   "start_real": "June 2025",
+   "rides": 195,
+   "late": "a flood damaged the store room",
+   "subsidy": 50,
+   "decision": "expand"
+  },
+  "Eastmere": {
+   "operator": "Blue Saddle",
+   "planned": 410,
+   "service": 396,
+   "cost_plan": 3.1,
+   "cost_final": 3.3,
+   "start_real": "March 2025",
+   "rides": 870,
+   "late": "two neighbours went to court about a parking place",
+   "subsidy": 20,
+   "decision": "keep"
+  },
+  "Fernbank": {
+   "operator": "Roll On",
+   "planned": 130,
+   "service": 97,
+   "cost_plan": 1.1,
+   "cost_final": 1.6,
+   "start_real": "August 2025",
+   "rides": 240,
+   "late": "the brakes of the first bicycles were too weak",
+   "subsidy": 45,
+   "decision": "stop"
+  },
+  "Gorsefield": {
+   "operator": "Blue Saddle",
+   "planned": 200,
+   "service": 188,
+   "cost_plan": 1.6,
+   "cost_final": 1.5,
+   "start_real": "May 2025",
+   "rides": 455,
+   "late": "",
+   "subsidy": 35,
+   "decision": "expand"
+  },
+  "Hartsea": {
+   "operator": "Pedalworks",
+   "planned": 280,
+   "service": 262,
+   "cost_plan": 2.2,
+   "cost_final": null,
+   "start_real": "September 2025",
+   "rides": 730,
+   "late": "the insurance contract was missing",
+   "subsidy": 28,
+   "decision": "pause"
+  },
+  "Inverlow": {
+   "operator": "Free Wheel Union",
+   "planned": 75,
+   "service": 71,
+   "cost_plan": 0.6,
+   "cost_final": 0.9,
+   "start_real": "October 2025",
+   "rides": 130,
+   "late": "the charging cabinets were too small for the batteries",
+   "subsidy": 55,
+   "decision": "keep"
+  },
+  "Juniper Hill": {
+   "operator": "Blue Saddle",
+   "planned": 350,
+   "service": 318,
+   "cost_plan": 2.9,
+   "cost_final": 3.0,
+   "start_real": "April 2025",
+   "rides": null,
+   "late": "the police asked for brighter lamps",
+   "subsidy": 22,
+   "decision": "expand"
+  },
+  "Kelstow": {
+   "operator": "City Spokes",
+   "planned": 190,
+   "service": 176,
+   "cost_plan": 1.4,
+   "cost_final": 1.9,
+   "start_real": "June 2025",
+   "rides": 365,
+   "late": "the staff of the workshop were on strike",
+   "subsidy": 38,
+   "decision": "pause"
+  },
+  "Lowbridge": {
+   "operator": "Roll On",
+   "planned": 260,
+   "service": 251,
+   "cost_plan": 2.0,
+   "cost_final": 2.4,
+   "start_real": "May 2025",
+   "rides": 590,
+   "late": "a street was dug up for water pipes",
+   "subsidy": 33,
+   "decision": "stop"
+  }
+ },
+ "documents": {
+  "Lowbridge": [
+   {
+    "id": "D01",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D06",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D37",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D52",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D71",
+    "kind": "local news",
+    "date": "2025-11-08"
+   }
+  ],
+  "Kelstow": [
+   {
+    "id": "D02",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D04",
+    "kind": "erratum",
+    "date": "2026-05-04"
+   },
+   {
+    "id": "D42",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D45",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D59",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D64",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   }
+  ],
+  "Gorsefield": [
+   {
+    "id": "D03",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D11",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D30",
+    "kind": "committee minutes",
+    "date": "2026-06-24"
+   },
+   {
+    "id": "D36",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D39",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D41",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   }
+  ],
+  "Hartsea": [
+   {
+    "id": "D05",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D12",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D35",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D40",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D46",
+    "kind": "auditor's notice",
+    "date": "2026-03-16"
+   }
+  ],
+  "Fernbank": [
+   {
+    "id": "D07",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D24",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D56",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D62",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D68",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   }
+  ],
+  "Birchley": [
+   {
+    "id": "D08",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D15",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D20",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D63",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D67",
+    "kind": "local news",
+    "date": "2025-11-08"
+   }
+  ],
+  "Dellwater": [
+   {
+    "id": "D09",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D28",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D44",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D47",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D53",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   }
+  ],
+  "Juniper Hill": [
+   {
+    "id": "D10",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D13",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D21",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D32",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D38",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   }
+  ],
+  "general": [
+   {
+    "id": "D14",
+    "kind": "magazine",
+    "date": "2026-01-05"
+   },
+   {
+    "id": "D17",
+    "kind": "magazine",
+    "date": "2026-01-05"
+   },
+   {
+    "id": "D27",
+    "kind": "magazine",
+    "date": "2026-01-05"
+   },
+   {
+    "id": "D48",
+    "kind": "magazine",
+    "date": "2026-01-05"
+   },
+   {
+    "id": "D49",
+    "kind": "magazine",
+    "date": "2026-01-05"
+   }
+  ],
+  "Cranmoor": [
+   {
+    "id": "D16",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D22",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D23",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D54",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D55",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D65",
+    "kind": "erratum",
+    "date": "2026-05-04"
+   }
+  ],
+  "Ashcombe": [
+   {
+    "id": "D18",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D19",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D26",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D43",
+    "kind": "committee minutes",
+    "date": "2026-06-24"
+   },
+   {
+    "id": "D51",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D58",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   }
+  ],
+  "Inverlow": [
+   {
+    "id": "D25",
+    "kind": "committee minutes",
+    "date": "2026-06-24"
+   },
+   {
+    "id": "D50",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D57",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D61",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D69",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D70",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   }
+  ],
+  "Eastmere": [
+   {
+    "id": "D29",
+    "kind": "committee minutes",
+    "date": "2026-02-11"
+   },
+   {
+    "id": "D31",
+    "kind": "local news",
+    "date": "2025-11-08"
+   },
+   {
+    "id": "D33",
+    "kind": "tender result",
+    "date": "2024-09-02"
+   },
+   {
+    "id": "D34",
+    "kind": "auditor's letter",
+    "date": "2026-03-16"
+   },
+   {
+    "id": "D60",
+    "kind": "yearly review",
+    "date": "2026-01-30"
+   },
+   {
+    "id": "D66",
+    "kind": "erratum",
+    "date": "2026-05-04"
+   }
+  ]
+ }
+}

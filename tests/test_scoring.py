@@ -1,7 +1,7 @@
 """The grader is tested too: a perfect report passes, and every planted mistake is found."""
 
 import pytest
-from questions import DEV, TEST, TOWNS, cells
+from questions import DEV, TEST, TEST2, TOWNS, cells
 from scoring import grade
 
 
@@ -13,13 +13,13 @@ def perfect(question, change=lambda cell, words: words):
     return "\n".join(lines)
 
 
-@pytest.mark.parametrize("question", DEV + TEST, ids=lambda q: q[0])
+@pytest.mark.parametrize("question", DEV + TEST + TEST2, ids=lambda q: q[0])
 def test_a_perfect_report_is_complete_and_sourced(question):
     got = grade(question, perfect(question))
     assert got["complete"] and got["wrong"] == 0 and got["sourced"] == got["cells"]
 
 
-@pytest.mark.parametrize("question", DEV + TEST, ids=lambda q: q[0])
+@pytest.mark.parametrize("question", DEV + TEST + TEST2, ids=lambda q: q[0])
 def test_the_old_or_rumoured_value_alone_is_wrong(question):
     bad = [c for c in cells(question) if c["never"]]
     got = grade(question, perfect(question, lambda c, words: c["never"][0] if c["never"] else words))
@@ -27,7 +27,7 @@ def test_the_old_or_rumoured_value_alone_is_wrong(question):
 
 
 def test_an_empty_report_scores_nothing():
-    for question in TEST:
+    for question in TEST + TEST2:
         got = grade(question, "")
         assert got["right"] == got["wrong"] == 0 and not got["complete"]
 

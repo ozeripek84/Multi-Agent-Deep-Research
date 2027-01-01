@@ -8,7 +8,7 @@ import json
 import time
 from pathlib import Path
 
-from questions import DEV, TEST
+from questions import SETS
 from scoring import grade
 
 from research_team import config, library
@@ -29,17 +29,19 @@ SYSTEMS = {
 def main() -> None:
     args = argparse.ArgumentParser()
     args.add_argument("--system", choices=SYSTEMS, required=True)
-    args.add_argument("--set", choices=("dev", "test"), default="dev")
+    args.add_argument("--set", choices=SETS, default="dev")
     args.add_argument("--seed", type=int, default=0)
     args.add_argument("--only", nargs="*")
     args.add_argument("--part", default="1/1", help="2/3 is the second of three parts, for three runners")
     args = args.parse_args()
     temperature = REPEAT_TEMPERATURE if args.seed else 0
 
+    questions, folder = SETS[args.set]
+    config.LIBRARY = config.ROOT / "data" / folder
     library.search("warm up")
     rows = []
     part, parts = (int(x) for x in args.part.split("/"))
-    for question in (DEV if args.set == "dev" else TEST)[part - 1 :: parts]:
+    for question in questions[part - 1 :: parts]:
         if args.only and question[0] not in args.only:
             continue
         started = time.perf_counter()
