@@ -68,6 +68,12 @@ def test_a_name_that_is_not_in_the_question_is_ignored(team):
     assert [n["place"] for n in out["notes"]] == ["Alderwick"]
 
 
+def test_a_common_word_is_not_a_place(team, audit):
+    place = Place(name="Alderwick", source=audit[0], quote=audit[1])
+    out, _ = team("in which town did a court case cost money?", ["court case"], {}, ["Not known."] * 2, "", [place])
+    assert [t["place"] for t in out["tasks"]] == ["Alderwick"]
+
+
 def test_an_empty_plan_asks_the_question_itself(team):
     out, _ = team("what did it cost?", [], {}, ["Not known."])
     assert [n["goal"] for n in out["notes"]] == ["what did it cost?"]

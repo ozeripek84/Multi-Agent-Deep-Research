@@ -98,6 +98,7 @@ WRITE = """You write the report of a research team, from the findings and from n
 - At most 200 words."""
 
 LABEL = re.compile(r"\bD\d+\b")
+PAPER = re.compile(r"\bnews|magazine", re.I)  # a newspaper hears things, an office knows them
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 UNKNOWN = re.compile(r"\bnot known|unknown|not (?:specified|stated|available|mentioned|given)", re.I)
 NOTHING = {"", "-", "no", "none", "nothing", "n/a", "null"}  # how models say that nothing is missing
@@ -199,8 +200,10 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
         names, clue = ([n.strip() for n in found.names], found.clue.strip()) if found else ([], "")
         # a name has to stand in the question, and a name inside the clue belongs to the clue
         names = [n for n in names if n and n.lower() in question.lower() and n.lower() not in clue.lower()]
-        if not names and not clue and keys(question, []):
-            clue = question  # a company is named and no place
+        common = [n for n in names if n.islower()]  # 'court case' is no name
+        names = [n for n in names if n not in common]
+        if not names and not clue and (common or keys(question, [])):
+            clue = question  # a company or a thing is named, and no place
         tasks = tasks_for(names, state) or ([] if clue else [{"place": "", "goal": question}])
         return {"clue": "" if names else clue, "tasks": tasks} | line("plan", started, used)
 
@@ -275,8 +278,9 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
 
     def write(state: State) -> dict:
         started, lines = time.perf_counter(), []
-        # newest first, because a reader trusts what comes first
-        facts = sorted(state["good"], key=lambda f: getattr(shelf.get(f["source"]), "date", ""), reverse=True)
+        # newest first and newspapers last, because a reader trusts what comes first
+        rank = {d.id: (not PAPER.search(d.kind), d.date) for d in shelf.values()}
+        facts = sorted(state["good"], key=lambda f: rank.get(f["source"], (False, "")), reverse=True)
         for f in facts:
             doc = shelf.get(f["source"])
             about = f" ({doc.title}, {doc.kind}, {doc.date})" if doc else ""
