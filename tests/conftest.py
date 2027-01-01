@@ -2,14 +2,15 @@ import pytest
 from langchain_core.messages import AIMessage
 
 from research_team import library
-from research_team.team import Finding, Notes, Plan, Task
+from research_team.team import Answer, Places, Plan
 
 
 class Scripted:
-    """A language model that does what the test says: plans are taken in order, notes by the goal."""
+    """A language model that does what the test says: answers are taken by the goal, in order."""
 
-    def __init__(self, plans, notes, reports):
-        self.plans, self.notes, self.reports, self.seen = list(plans), notes, list(reports), []
+    def __init__(self, plan, answers, reports, places=()):
+        self.plan, self.answers = plan, {g: list(a) for g, a in answers.items()}
+        self.reports, self.places, self.seen = list(reports), list(places), []
 
     def with_structured_output(self, schema, include_raw):
         outer = self
@@ -19,13 +20,13 @@ class Scripted:
                 text = messages[-1][1]
                 outer.seen.append((schema.__name__, text))
                 if schema is Plan:
-                    tasks = [Task(goal=g, search=g) for g in outer.plans.pop(0)] if outer.plans else []
-                    return {"parsed": Plan(tasks=tasks), "raw": AIMessage("")}
-                goal = text.split("\n")[0].removeprefix("Goal: ")
-                found, missing = outer.notes.get(goal, ([], "nothing"))
-                findings = [Finding(claim=c, source=s, quote=q) for c, s, q in found]
-                note = Notes(findings=findings, missing=missing, next_search="")
-                return {"parsed": note, "raw": AIMessage("")}
+                    return {"parsed": outer.plan, "raw": AIMessage("")}
+                if schema is Places:
+                    return {"parsed": Places(places=outer.places), "raw": AIMessage("")}
+                goal = text.split("\n")[0].removeprefix("Question: ")
+                left = outer.answers.get(goal) or [("", "", "")]
+                value, source, quote = left.pop(0)
+                return {"parsed": Answer(why="", value=value, source=source, quote=quote), "raw": AIMessage("")}
 
         return Form()
 
@@ -45,8 +46,8 @@ def by_words(query: str, k: int = 5) -> list[library.Document]:
 def team():
     from research_team.team import research
 
-    def run(question, plans, notes, reports, **options):
-        model = Scripted(plans, notes, reports)
+    def run(question, names, facts, answers, reports, clue="", places=(), **options):
+        model = Scripted(Plan(names=names, clue=clue, facts=facts), answers, reports, places)
         return research(question, model, search=by_words, **options), model
 
     return run

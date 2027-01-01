@@ -24,7 +24,7 @@ NUMBER = {  # column -> how a figure of this kind is written
 
 
 def _has(text: str, words: list[str]) -> bool:
-    whole = [rf"(?<![\w.])(?<!\bno ){re.escape(w)}(?!\w|\.\d)" for w in words]
+    whole = [rf"(?<![\w.])(?<!\bno ){re.escape(w)}s?(?!\w|\.\d)" for w in words]
     return any(re.search(w, text, re.I) for w in whole)
 
 
@@ -64,8 +64,9 @@ def _own_words(piece: str, town: str, named: list[str]) -> str:
 def _another_value(text: str, cell: dict, table: list[dict]) -> bool:
     """Does the text give a value of this kind that is right nowhere in the question? Then somebody is misled."""
     column = cell["column"]
-    if column in SAY:
-        return any(_has(text, words) for words in SAY[column].values())
+    if column in SAY:  # what is right for a neighbour may have slipped in from the next half sentence
+        fine = {c["value"] for c in table}
+        return any(_has(text, words) for option, words in SAY[column].items() if option not in fine)
     fine = {c["value"] for c in table} | {str(t[column]) for t in TOWNS.values()}
     fine |= {v.removesuffix(".0") for v in fine}
     return any(v not in fine for v in re.findall(NUMBER[column], text))
