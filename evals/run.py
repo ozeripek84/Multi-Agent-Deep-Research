@@ -32,12 +32,14 @@ def main() -> None:
     args.add_argument("--set", choices=("dev", "test"), default="dev")
     args.add_argument("--seed", type=int, default=0)
     args.add_argument("--only", nargs="*")
+    args.add_argument("--part", default="1/1", help="2/3 is the second of three parts, for three runners")
     args = args.parse_args()
     temperature = REPEAT_TEMPERATURE if args.seed else 0
 
     library.search("warm up")
     rows = []
-    for question in DEV if args.set == "dev" else TEST:
+    part, parts = (int(x) for x in args.part.split("/"))
+    for question in (DEV if args.set == "dev" else TEST)[part - 1 :: parts]:
         if args.only and question[0] not in args.only:
             continue
         started = time.perf_counter()
@@ -84,9 +86,8 @@ def main() -> None:
         "temperature": temperature,
         "rows": rows,
     }
-    (folder / f"{args.system}__{args.seed}.json").write_text(
-        json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
-    )
+    name = f"{args.system}__{args.seed}" + (f"__{part}of{parts}" if parts > 1 else "")
+    (folder / f"{name}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

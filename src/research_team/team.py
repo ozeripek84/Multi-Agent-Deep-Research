@@ -30,7 +30,9 @@ class Plan(BaseModel):
 
 
 class Finding(BaseModel):
-    claim: str = Field(description="one short sentence that answers the goal")
+    claim: str = Field(
+        description="one short sentence that answers the goal, with the name of the town or subject"
+    )
     source: str = Field(description="label of the document, for example D07")
     quote: str = Field(description="the sentence of that document that proves it, copied exactly")
 
@@ -200,7 +202,7 @@ def build(model: BaseChatModel, search=library.search, documents=None, verify: b
         lines = []
         for f in facts:
             doc = shelf.get(f["source"])
-            about = f" ({doc.kind}, {doc.date})" if doc else ""
+            about = f" ({doc.title}, {doc.kind}, {doc.date})" if doc else ""
             lines.append(f"[{f['source']}]{about} {f['claim']} Quote: {f['quote']}")
         ask = f"Question: {state['question']}\n\nFindings\n" + ("\n".join(lines) or "none")
         if state["gaps"]:
