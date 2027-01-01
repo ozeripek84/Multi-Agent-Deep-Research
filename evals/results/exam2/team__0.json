@@ -1,0 +1,2801 @@
+{
+ "system": "team",
+ "model": "qwen3.5:4b",
+ "seed": 0,
+ "temperature": 0,
+ "rows": [
+  {
+   "id": "x01",
+   "kind": "compare",
+   "question": "What did the hire schemes in Ashcombe, Birchley, Eastmere and Gorsefield cost in the end?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Birchley",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Eastmere",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Gorsefield",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The total cost of the hire schemes across Ashcombe, Birchley, Eastmere, and Gorsefield was 8.2 million pounds. [D51]\nAshcombe's scheme cost 2.1 million pounds. [D51]\nBirchley's scheme cost 1.3 million pounds. [D63]\nEastmere's scheme cost 3.3 million pounds. [D34]\nGorsefield's scheme cost 1.5 million pounds. [D41]",
+   "error": "",
+   "tasks": [
+    "What did the hire schemes in Ashcombe cost in the end?",
+    "What did the hire schemes in Birchley cost in the end?",
+    "What did the hire schemes in Eastmere cost in the end?",
+    "What did the hire schemes in Gorsefield cost in the end?"
+   ],
+   "good": [
+    {
+     "place": "Ashcombe",
+     "claim": "The hire scheme in Ashcombe cost 2.1 million pounds.",
+     "source": "D51",
+     "quote": "In the end it cost 2.1 million pounds."
+    },
+    {
+     "place": "Birchley",
+     "claim": "The hire scheme in Birchley cost 1.3 million pounds.",
+     "source": "D63",
+     "quote": "In the end it cost 1.3 million pounds."
+    },
+    {
+     "place": "Eastmere",
+     "claim": "The hire scheme in Eastmere cost 3.3 million pounds.",
+     "source": "D34",
+     "quote": "In the end it cost 3.3 million pounds."
+    },
+    {
+     "place": "Gorsefield",
+     "claim": "The hire scheme in Gorsefield cost 1.5 million pounds.",
+     "source": "D41",
+     "quote": "In the end it cost 1.5 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [
+    "numbers that are not in the findings: 8.2"
+   ],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 10902,
+     "tokens": 179
+    },
+    {
+     "node": "research",
+     "ms": 117870,
+     "tokens": 2818,
+     "goal": "What did the hire schemes in Ashcombe cost in the end?"
+    },
+    {
+     "node": "research",
+     "ms": 62801,
+     "tokens": 1038,
+     "goal": "What did the hire schemes in Birchley cost in the end?"
+    },
+    {
+     "node": "research",
+     "ms": 85987,
+     "tokens": 1022,
+     "goal": "What did the hire schemes in Eastmere cost in the end?"
+    },
+    {
+     "node": "research",
+     "ms": 61627,
+     "tokens": 1011,
+     "goal": "What did the hire schemes in Gorsefield cost in the end?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 17028,
+     "tokens": 515
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 20466,
+     "tokens": 653
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 7236,
+   "seconds": 228.1
+  },
+  {
+   "id": "x02",
+   "kind": "compare",
+   "question": "How many e-bikes were ordered and how many are on the road in Cranmoor, Fernbank and Juniper Hill?",
+   "complete": true,
+   "cells": 6,
+   "right": 6,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "planned",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Cranmoor",
+     "column": "service",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Fernbank",
+     "column": "planned",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Fernbank",
+     "column": "service",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Cranmoor ordered 320 e-bikes with 275 currently on the road; Fernbank ordered 130 e-bikes with 97 currently on the road; Juniper Hill ordered 350 e-bikes with 318 currently on the road. [D65] [D24] [D21] [D22] [D62] [D32]",
+   "error": "",
+   "tasks": [
+    "How many e-bikes were ordered and how many are on the road in Cranmoor?",
+    "How many e-bikes were ordered and how many are on the road in Fernbank?",
+    "How many e-bikes were ordered and how many are on the road in Juniper Hill?"
+   ],
+   "good": [
+    {
+     "place": "Cranmoor",
+     "claim": "The number of e-bikes on the road in Cranmoor at the end of the year is 275.",
+     "source": "D65",
+     "quote": "On the last day of the year it was 275."
+    },
+    {
+     "place": "Cranmoor",
+     "claim": "The number of e-bikes on the road in Cranmoor at the end of December is 312.",
+     "source": "D54",
+     "quote": "At the end of December Cranmoor had 312 e-bikes on the road."
+    },
+    {
+     "place": "Cranmoor",
+     "claim": "The number of e-bikes ordered for Cranmoor is 320.",
+     "source": "D22",
+     "quote": "The town orders 320 e-bikes."
+    },
+    {
+     "place": "Cranmoor",
+     "claim": "We wrote that Cranmoor had 312 e-bikes on the road. That was the number in summer.",
+     "source": "D65",
+     "quote": "We wrote that Cranmoor had 312 e-bikes on the road. That was the number in summer."
+    },
+    {
+     "place": "Fernbank",
+     "claim": "The number of e-bikes ordered for Fernbank is 130.",
+     "source": "D62",
+     "quote": "The town orders 130 e-bikes."
+    },
+    {
+     "place": "Fernbank",
+     "claim": "The number of e-bikes on the road in Fernbank on the last day of the year is 97.",
+     "source": "D24",
+     "quote": "On the last day of the year 97 e-bikes were on the road in Fernbank."
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The number of e-bikes ordered for Juniper Hill was 350.",
+     "source": "D32",
+     "quote": "The town orders 350 e-bikes."
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "How many are on the road in Juniper Hill",
+     "source": "D21",
+     "quote": "On the last day of the year 318 e-bikes were on the road in Juniper Hill."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Juniper Hill",
+     "claim": "The number of e-bikes on the road in Juniper Hill on the last day of 2025 was not known.",
+     "source": "D10",
+     "quote": "",
+     "why": "the quote is not in the document"
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The number of e-bikes on the road in Juniper Hill on the last day of 2026 was 318.",
+     "source": "D21",
+     "quote": "On the last day of the year 318 e-bikes were on the road in Juniper Hill.",
+     "why": "the claim has a number that is not in the quote"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 10701,
+     "tokens": 184
+    },
+    {
+     "node": "research",
+     "ms": 197571,
+     "tokens": 2927,
+     "goal": "How many e-bikes were ordered and how many are on the road in Cranmoor?"
+    },
+    {
+     "node": "research",
+     "ms": 255602,
+     "tokens": 3445,
+     "goal": "How many e-bikes were ordered and how many are on the road in Fernbank?"
+    },
+    {
+     "node": "research",
+     "ms": 174852,
+     "tokens": 3060,
+     "goal": "How many e-bikes were ordered and how many are on the road in Juniper Hill?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 2
+    },
+    {
+     "node": "write",
+     "ms": 24672,
+     "tokens": 833
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 10449,
+   "seconds": 408.0
+  },
+  {
+   "id": "x03",
+   "kind": "compare",
+   "question": "How often are the e-bikes hired on an average day in Birchley, Dellwater, Eastmere, Kelstow and Lowbridge? Where is it the most?",
+   "complete": true,
+   "cells": 5,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Birchley",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dellwater",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Eastmere",
+     "column": "rides",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Kelstow",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The e-bikes are hired on average 870 times a day in Eastmere, 485 in Birchley, 195 in Dellwater, 365 in Kelstow, and 590 in Lowbridge; they are hired most often in Lowbridge. [D66]\nThe e-bikes in Birchley were hired 485 times a day on average. [D15]\nOn the last day of the year, 160 e-bikes were on the road in Birchley. [D15]\nThe e-bikes in Dellwater are hired about 195 times a day on average. [D53]\nThe e-bikes in Kelstow are hired 365 times a day on average. [D59]\nThe e-bikes in Lowbridge are hired 590 times a day on average. [D06]\nThe e-bikes in Kelstow are most often hired near schools and shops. [D64]",
+   "error": "",
+   "tasks": [
+    "How often are the e-bikes hired on an average day in Birchley? Where is it the most?",
+    "How often are the e-bikes hired on an average day in Dellwater? Where is it the most?",
+    "How often are the e-bikes hired on an average day in Eastmere? Where is it the most?",
+    "How often are the e-bikes hired on an average day in Kelstow? Where is it the most?",
+    "How often are the e-bikes hired on an average day in Lowbridge? Where is it the most?"
+   ],
+   "good": [
+    {
+     "place": "Birchley",
+     "claim": "The e-bikes in Birchley are hired 485 times a day on average.",
+     "source": "D15",
+     "quote": "They were hired 485 times a day on average."
+    },
+    {
+     "place": "Birchley",
+     "claim": "On the last day of the year, 160 e-bikes were on the road in Birchley.",
+     "source": "D15",
+     "quote": "On the last day of the year 160 e-bikes were on the road in Birchley."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "The e-bikes in Dellwater are hired about 195 times a day on average.",
+     "source": "D53",
+     "quote": "They were hired 195 times a day on average."
+    },
+    {
+     "place": "Eastmere",
+     "claim": "The e-bikes in Eastmere are hired on average 870 times a day.",
+     "source": "D66",
+     "quote": "We wrote that the e-bikes in Eastmere were hired 1020 times a day. That was the best day of the year. The average is 870."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "How often are the e-bikes hired on an average day in Kelstow?",
+     "source": "D59",
+     "quote": "They were hired 365 times a day on average."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "The e-bikes in Kelstow are most often hired near schools and shops.",
+     "source": "D64",
+     "quote": "There will be 22 docking stations, most of them near schools and shops."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The e-bikes are hired 590 times a day on average in Lowbridge.",
+     "source": "D06",
+     "quote": "They were hired 590 times a day on average."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The e-bikes are hired most often in Lowbridge.",
+     "source": "D06",
+     "quote": "On the last day of the year 251 e-bikes were on the road in Lowbridge."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Birchley",
+     "claim": "The result is not known.",
+     "source": "D20",
+     "quote": "",
+     "why": "the quote is not in the document"
+    },
+    {
+     "place": "Birchley",
+     "claim": "Where is it the most?",
+     "source": "D60",
+     "quote": "At the end of December Eastmere had 396 e-bikes on the road. They were hired 1020 times a day on average.",
+     "why": "the document is not about Birchley"
+    },
+    {
+     "place": "Dellwater",
+     "claim": "The e-bikes are most often hired in Dellwater.",
+     "source": "D53",
+     "quote": "Only about: Dellwater",
+     "why": "the quote is not in the document"
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "Where is it the most?",
+     "source": "D06",
+     "quote": "Only about: Lowbridge",
+     "why": "the quote is not in the document"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 7853,
+     "tokens": 200
+    },
+    {
+     "node": "research",
+     "ms": 155188,
+     "tokens": 2681,
+     "goal": "How often are the e-bikes hired on an average day in Birchley? Where is it the most?"
+    },
+    {
+     "node": "research",
+     "ms": 34314,
+     "tokens": 1008,
+     "goal": "How often are the e-bikes hired on an average day in Dellwater? Where is it the most?"
+    },
+    {
+     "node": "research",
+     "ms": 175988,
+     "tokens": 2683,
+     "goal": "How often are the e-bikes hired on an average day in Eastmere? Where is it the most?"
+    },
+    {
+     "node": "research",
+     "ms": 199448,
+     "tokens": 2971,
+     "goal": "How often are the e-bikes hired on an average day in Kelstow? Where is it the most?"
+    },
+    {
+     "node": "research",
+     "ms": 202067,
+     "tokens": 2859,
+     "goal": "How often are the e-bikes hired on an average day in Lowbridge? Where is it the most?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 4
+    },
+    {
+     "node": "write",
+     "ms": 34908,
+     "tokens": 965
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 13367,
+   "seconds": 455.1
+  },
+  {
+   "id": "x04",
+   "kind": "compare",
+   "question": "When did the hire of e-bikes open in Ashcombe, Fernbank, Hartsea and Inverlow?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "start_real",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Fernbank",
+     "column": "start_real",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Hartsea",
+     "column": "start_real",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Inverlow",
+     "column": "start_real",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The opening dates for e-bike hires are known for Ashcombe, Fernbank, Hartsea, and Inverlow, but the hiring in Inverlow was later cancelled. [D26]\nAshcombe: May 2025. [D26]\nFernbank: August 2025. [D07]\nHartsea: September 2025. [D35]\nInverlow: October 2025, then cancelled in February 2026. [D69]",
+   "error": "",
+   "tasks": [
+    "When did the hire of e-bikes open in Ashcombe?",
+    "When did the hire of e-bikes open in Fernbank?",
+    "When did the hire of e-bikes open in Hartsea?",
+    "When did the hire of e-bikes open in Inverlow?"
+   ],
+   "good": [
+    {
+     "place": "Ashcombe",
+     "claim": "When did the hire of e-bikes open in Ashcombe?",
+     "source": "D26",
+     "quote": "The hire scheme in Ashcombe opened in May 2025."
+    },
+    {
+     "place": "Fernbank",
+     "claim": "The hire of e-bikes opened in Fernbank in August 2025.",
+     "source": "D07",
+     "quote": "Since August 2025 everybody can hire an e-bike in Fernbank."
+    },
+    {
+     "place": "Hartsea",
+     "claim": "The hire of e-bikes opened in Hartsea in September 2025.",
+     "source": "D35",
+     "quote": "Since September 2025 everybody can hire an e-bike in Hartsea."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "When did the hire of e-bikes open in Inverlow?",
+     "source": "D69",
+     "quote": "The hire scheme in Inverlow opened in October 2025."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The hiring of e-bikes in Inverlow was cancelled and the fleet was left as is.",
+     "source": "D25",
+     "quote": "The e-bikes for hire in Inverlow were on the agenda again, and the decision of February was cancelled. It decided to leave the fleet as it is."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The hiring of e-bikes in Inverlow was closed and the e-bikes were sold.",
+     "source": "D61",
+     "quote": "The committee spoke about the e-bikes for hire in Inverlow. It decided to close the scheme and sell the e-bikes."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [
+    "numbers that are not in the findings: 2026"
+   ],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 6930,
+     "tokens": 178
+    },
+    {
+     "node": "research",
+     "ms": 59819,
+     "tokens": 993,
+     "goal": "When did the hire of e-bikes open in Ashcombe?"
+    },
+    {
+     "node": "research",
+     "ms": 29842,
+     "tokens": 976,
+     "goal": "When did the hire of e-bikes open in Fernbank?"
+    },
+    {
+     "node": "research",
+     "ms": 58606,
+     "tokens": 962,
+     "goal": "When did the hire of e-bikes open in Hartsea?"
+    },
+    {
+     "node": "research",
+     "ms": 129113,
+     "tokens": 2894,
+     "goal": "When did the hire of e-bikes open in Inverlow?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 22550,
+     "tokens": 708
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 26506,
+     "tokens": 856
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 7567,
+   "seconds": 244.9
+  },
+  {
+   "id": "x05",
+   "kind": "compare",
+   "question": "Which share of the cost did the region carry in Cranmoor, Dellwater, Juniper Hill and Lowbridge?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dellwater",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The region carried 40 percent of the cost in Cranmoor, 50 percent in Dellwater, 22 percent in Juniper Hill, and 33 percent in Lowbridge. [D16], [D44], [D13], [D01]",
+   "error": "",
+   "tasks": [
+    "Which share of the cost did the region carry in Cranmoor?",
+    "Which share of the cost did the region carry in Dellwater?",
+    "Which share of the cost did the region carry in Juniper Hill?",
+    "Which share of the cost did the region carry in Lowbridge?"
+   ],
+   "good": [
+    {
+     "place": "Cranmoor",
+     "claim": "The region carried 40 percent of the cost in Cranmoor.",
+     "source": "D16",
+     "quote": "In the end it cost 3.4 million pounds. The region carried 40 percent of that."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "The region carried 50 percent of the cost in Dellwater.",
+     "source": "D44",
+     "quote": "In the end it cost 0.8 million pounds. The region carried 50 percent of that."
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The region carried 22 percent of the cost.",
+     "source": "D13",
+     "quote": "In the end it cost 3.0 million pounds. The region carried 22 percent of that."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The region carried 33 percent of the cost of the hire scheme in Lowbridge.",
+     "source": "D01",
+     "quote": "In the end it cost 2.4 million pounds. The region carried 33 percent of that."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The budget for the hire scheme in Lowbridge was 2.0 million pounds.",
+     "source": "D52",
+     "quote": "The budget is 2.0 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 7129,
+     "tokens": 181
+    },
+    {
+     "node": "research",
+     "ms": 190624,
+     "tokens": 3039,
+     "goal": "Which share of the cost did the region carry in Cranmoor?"
+    },
+    {
+     "node": "research",
+     "ms": 125743,
+     "tokens": 2857,
+     "goal": "Which share of the cost did the region carry in Dellwater?"
+    },
+    {
+     "node": "research",
+     "ms": 205023,
+     "tokens": 2766,
+     "goal": "Which share of the cost did the region carry in Juniper Hill?"
+    },
+    {
+     "node": "research",
+     "ms": 207034,
+     "tokens": 3290,
+     "goal": "Which share of the cost did the region carry in Lowbridge?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 16440,
+     "tokens": 576
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 12709,
+   "seconds": 421.2
+  },
+  {
+   "id": "x06",
+   "kind": "compare",
+   "question": "Compare the budget and the real cost of the hire schemes in Dellwater, Inverlow and Kelstow.",
+   "complete": false,
+   "cells": 6,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "cost_plan",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Dellwater",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Inverlow",
+     "column": "cost_plan",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Inverlow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Kelstow",
+     "column": "cost_plan",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Kelstow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The real costs of the hire schemes were £1.9 million in Kelstow, £0.8 million in Dellwater, and £0.9 million in Inverlow, while the budgets were £0.7 million for Dellwater and £0.6 million for Inverlow; the budget for Kelstow is not known. [D04], [D44], [D50], [D28], [D57]",
+   "error": "",
+   "tasks": [
+    "Compare the budget and the real cost of the hire schemes in Dellwater.",
+    "Compare the budget and the real cost of the hire schemes in Inverlow.",
+    "Compare the budget and the real cost of the hire schemes in Kelstow."
+   ],
+   "good": [
+    {
+     "place": "Dellwater",
+     "claim": "The real cost of the hire scheme in Dellwater is 0.8 million pounds.",
+     "source": "D44",
+     "quote": "In the end it cost 0.8 million pounds."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "The budget for the hire scheme in Dellwater is 0.7 million pounds.",
+     "source": "D28",
+     "quote": "The budget is 0.7 million pounds."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The real cost of the hire scheme in Inverlow is 0.9 million pounds.",
+     "source": "D50",
+     "quote": "In the end it cost 0.9 million pounds."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The budget set aside for the hire scheme in Inverlow is 0.6 million pounds.",
+     "source": "D57",
+     "quote": "The council has set aside 0.6 million pounds for it."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "The real cost of the hire scheme in Kelstow is 1.9 million pounds.",
+     "source": "D04",
+     "quote": "One bill had slipped behind a cupboard, and the right sum is 1.9 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 7177,
+     "tokens": 182
+    },
+    {
+     "node": "research",
+     "ms": 134227,
+     "tokens": 2899,
+     "goal": "Compare the budget and the real cost of the hire schemes in Dellwater."
+    },
+    {
+     "node": "research",
+     "ms": 188693,
+     "tokens": 2746,
+     "goal": "Compare the budget and the real cost of the hire schemes in Inverlow."
+    },
+    {
+     "node": "research",
+     "ms": 142940,
+     "tokens": 2760,
+     "goal": "Compare the budget and the real cost of the hire schemes in Kelstow."
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 18577,
+     "tokens": 593
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 21778,
+     "tokens": 719
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 9899,
+   "seconds": 324.7
+  },
+  {
+   "id": "x07",
+   "kind": "compare",
+   "question": "What have the committees of Birchley, Fernbank, Hartsea, Kelstow and Lowbridge decided about the e-bikes?",
+   "complete": true,
+   "cells": 5,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 5,
+   "rows": [
+    {
+     "town": "Birchley",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Fernbank",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Hartsea",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kelstow",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The committees of Birchley, Fernbank, Hartsea, Kelstow and Lowbridge have decided to order further e-bikes, close the scheme and sell the bikes, or order no new e-bikes before 2028. [D08]\nBirchley ordered further e-bikes. [D08]\nBirchley increased its car park fee by 35 pence. [D08]\nOn the last day of the year 160 e-bikes were on the road in Birchley. [D15]\nThe town orders 160 e-bikes. [D20]\nFernbank closed its e-bike scheme and sold the bikes. [D56]\nHartsea decided to order no e-bikes before 2028. [D12]\nKelstow decided to order no e-bikes before 2028. [D42]\nLowbridge closed its e-bike scheme and sold the bikes. [D37]",
+   "error": "",
+   "tasks": [
+    "What have the committees of Birchley decided about the e-bikes?",
+    "What have the committees of Fernbank decided about the e-bikes?",
+    "What have the committees of Hartsea decided about the e-bikes?",
+    "What have the committees of Kelstow decided about the e-bikes?",
+    "What have the committees of Lowbridge decided about the e-bikes?"
+   ],
+   "good": [
+    {
+     "place": "Birchley",
+     "claim": "The Transport committee of Birchley decided to order further e-bikes.",
+     "source": "D08",
+     "quote": "It decided to order further e-bikes."
+    },
+    {
+     "place": "Birchley",
+     "claim": "The committees of Birchley decided to increase the car park fee by 35 pence.",
+     "source": "D08",
+     "quote": "The fee for the car park goes up by 35 pence."
+    },
+    {
+     "place": "Birchley",
+     "claim": "On the last day of the year 160 e-bikes were on the road in Birchley.",
+     "source": "D15",
+     "quote": "On the last day of the year 160 e-bikes were on the road in Birchley."
+    },
+    {
+     "place": "Birchley",
+     "claim": "The town orders 160 e-bikes.",
+     "source": "D20",
+     "quote": "The town orders 160 e-bikes."
+    },
+    {
+     "place": "Fernbank",
+     "claim": "The Transport committee of Fernbank decided to close the e-bike scheme and sell the e-bikes.",
+     "source": "D56",
+     "quote": "The committee spoke about the e-bikes for hire in Fernbank. It decided to close the scheme and sell the e-bikes."
+    },
+    {
+     "place": "Hartsea",
+     "claim": "The Transport committee of Hartsea decided to order no e-bikes before 2028.",
+     "source": "D12",
+     "quote": "It decided to order no e-bikes before 2028."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "The Transport committee of Kelstow decided to order no e-bikes before 2028.",
+     "source": "D42",
+     "quote": "It decided to order no e-bikes before 2028."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The Transport committee of Lowbridge decided to close the e-bike scheme and sell the e-bikes.",
+     "source": "D37",
+     "quote": "The committee spoke about the e-bikes for hire in Lowbridge. It decided to close the scheme and sell the e-bikes."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 8040,
+     "tokens": 195
+    },
+    {
+     "node": "research",
+     "ms": 134948,
+     "tokens": 2833,
+     "goal": "What have the committees of Birchley decided about the e-bikes?"
+    },
+    {
+     "node": "research",
+     "ms": 62215,
+     "tokens": 959,
+     "goal": "What have the committees of Fernbank decided about the e-bikes?"
+    },
+    {
+     "node": "research",
+     "ms": 263301,
+     "tokens": 3385,
+     "goal": "What have the committees of Hartsea decided about the e-bikes?"
+    },
+    {
+     "node": "research",
+     "ms": 260823,
+     "tokens": 3148,
+     "goal": "What have the committees of Kelstow decided about the e-bikes?"
+    },
+    {
+     "node": "research",
+     "ms": 101260,
+     "tokens": 970,
+     "goal": "What have the committees of Lowbridge decided about the e-bikes?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 30242,
+     "tokens": 916
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 42930,
+     "tokens": 1234
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 13640,
+   "seconds": 508.0
+  },
+  {
+   "id": "x08",
+   "kind": "compare",
+   "question": "Why did the hire schemes in Cranmoor, Eastmere, Juniper Hill and Kelstow open late?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "late",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Eastmere",
+     "column": "late",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "late",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Kelstow",
+     "column": "late",
+     "state": "right",
+     "source_ok": false
+    }
+   ],
+   "report": "The hire schemes in Cranmoor, Eastmere, Juniper Hill, and Kelstow all opened later than promised due to specific operational disruptions. [D23] In Cranmoor, the delay occurred because the app could not process payments. [D31] The Eastmere scheme was postponed after two neighbours took a parking place to court. [D10] Juniper Hill's opening was delayed following police requests for brighter lamps. [D02] Kelstow opened late because workshop staff went on strike.\n\nAlso found:\n- Cranmoor: The hire scheme in Cranmoor opened in July 2025. It opened later than promised, because the app could not take payments. [D23]",
+   "error": "",
+   "tasks": [
+    "Why did the hire schemes in Cranmoor open late?",
+    "Why did the hire schemes in Eastmere open late?",
+    "Why did the hire schemes in Juniper Hill open late?",
+    "Why did the hire schemes in Kelstow open late?"
+   ],
+   "good": [
+    {
+     "place": "Cranmoor",
+     "claim": "The hire scheme in Cranmoor opened late.",
+     "source": "D23",
+     "quote": "The hire scheme in Cranmoor opened in July 2025. It opened later than promised, because the app could not take payments."
+    },
+    {
+     "place": "Eastmere",
+     "claim": "The hire scheme in Eastmere opened late.",
+     "source": "D31",
+     "quote": "It opened later than promised, because two neighbours went to court about a parking place."
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The hire schemes in Juniper Hill opened late because the police asked for brighter lamps.",
+     "source": "D10",
+     "quote": "It opened later than promised, because the police asked for brighter lamps."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "The hire scheme in Kelstow opened late.",
+     "source": "D02",
+     "quote": "It opened later than promised, because the staff of the workshop were on strike."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 7179,
+     "tokens": 181
+    },
+    {
+     "node": "research",
+     "ms": 132356,
+     "tokens": 2459,
+     "goal": "Why did the hire schemes in Cranmoor open late?"
+    },
+    {
+     "node": "research",
+     "ms": 26734,
+     "tokens": 912,
+     "goal": "Why did the hire schemes in Eastmere open late?"
+    },
+    {
+     "node": "research",
+     "ms": 57607,
+     "tokens": 985,
+     "goal": "Why did the hire schemes in Juniper Hill open late?"
+    },
+    {
+     "node": "research",
+     "ms": 132893,
+     "tokens": 2628,
+     "goal": "Why did the hire schemes in Kelstow open late?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 17127,
+     "tokens": 509
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 20689,
+     "tokens": 648
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 8322,
+   "seconds": 262.2
+  },
+  {
+   "id": "x09",
+   "kind": "find first",
+   "question": "City Spokes runs the hire scheme of one town. What did it cost in the end, and how many e-bikes are on the road there?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Kelstow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kelstow",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The final cost of the Kelstow hire scheme is known to be 1.9 million pounds, though an earlier report stated 1.6 million pounds [D04]. There are 176 e-bikes on the road in Kelstow as of the end of December [D59].",
+   "error": "",
+   "tasks": [
+    "City Spokes runs the hire scheme of one town. What did it cost in the end, and how many e-bikes are on the road there?"
+   ],
+   "good": [
+    {
+     "place": "Kelstow",
+     "claim": "Kelstow fits: City Spokes runs a hire scheme for e-bikes.",
+     "source": "D64",
+     "quote": "The hire scheme in Kelstow goes to City Spokes."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "The hire scheme in Kelstow cost 1.9 million pounds.",
+     "source": "D04",
+     "quote": "One bill had slipped behind a cupboard, and the right sum is 1.9 million pounds."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "At the end of December Kelstow had 176 e-bikes on the road.",
+     "source": "D59",
+     "quote": "At the end of December Kelstow had 176 e-bikes on the road."
+    },
+    {
+     "place": "Kelstow",
+     "claim": "The cost of the hire scheme in Kelstow was 1.6 million pounds.",
+     "source": "D45",
+     "quote": "In the end it cost 1.6 million pounds."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Kelstow",
+     "claim": "The number of e-bikes on the road in Kelstow at the end of the year was 275.",
+     "source": "D65",
+     "quote": "On the last day of the year it was 275.",
+     "why": "the document is not about Kelstow"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5886,
+     "tokens": 167
+    },
+    {
+     "node": "find",
+     "ms": 11646,
+     "tokens": 425
+    },
+    {
+     "node": "research",
+     "ms": 128387,
+     "tokens": 3280,
+     "goal": "City Spokes runs the hire scheme of one town. What did it cost in the end, and how many e-bikes are on the road there?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 1
+    },
+    {
+     "node": "write",
+     "ms": 14880,
+     "tokens": 506
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 4378,
+   "seconds": 160.8
+  },
+  {
+   "id": "x10",
+   "kind": "find first",
+   "question": "How often are the e-bikes hired on an average day in the towns where Free Wheel Union runs the scheme?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Inverlow",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "In Inverlow, e-bikes are hired 130 times a day on average [D70]. In Dellwater, they are hired 195 times a day on average [D53].",
+   "error": "",
+   "tasks": [
+    "How often are the e-bikes hired on an average day in the towns where Free Wheel Union runs the scheme?",
+    "How often are the e-bikes hired on an average day in the towns where Free Wheel Union runs the scheme?"
+   ],
+   "good": [
+    {
+     "place": "Inverlow",
+     "claim": "Inverlow fits: The question asks about the frequency of e-bike hires within the operational areas of the Free Wheel Union.",
+     "source": "D70",
+     "quote": "At the end of December Inverlow had 71 e-bikes on the road. They were hired 130 times a day on average."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "Dellwater fits: The question asks about the frequency of e-bike hires within the operational areas of the Free Wheel Union.",
+     "source": "D53",
+     "quote": "On the last day of the year 84 e-bikes were on the road in Dellwater. They were hired 195 times a day on average."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "In Inverlow, e-bikes are hired 130 times a day on average.",
+     "source": "D70",
+     "quote": "They were hired 130 times a day on average."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "The e-bikes in Dellwater are hired about 195 times a day on average.",
+     "source": "D53",
+     "quote": "They were hired 195 times a day on average."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Inverlow",
+     "claim": "In Dellwater, e-bikes are hired 195 times a day on average.",
+     "source": "D53",
+     "quote": "They were hired 195 times a day on average.",
+     "why": "the document is not about Inverlow"
+    },
+    {
+     "place": "Dellwater",
+     "claim": "The e-bikes in Inverlow are hired about 130 times a day on average.",
+     "source": "D70",
+     "quote": "They were hired 130 times a day on average.",
+     "why": "the document is not about Dellwater"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 6284,
+     "tokens": 168
+    },
+    {
+     "node": "find",
+     "ms": 24517,
+     "tokens": 781
+    },
+    {
+     "node": "research",
+     "ms": 137278,
+     "tokens": 2912,
+     "goal": "How often are the e-bikes hired on an average day in the towns where Free Wheel Union runs the scheme?"
+    },
+    {
+     "node": "research",
+     "ms": 201646,
+     "tokens": 2992,
+     "goal": "How often are the e-bikes hired on an average day in the towns where Free Wheel Union runs the scheme?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 2
+    },
+    {
+     "node": "write",
+     "ms": 14345,
+     "tokens": 523
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 7376,
+   "seconds": 246.8
+  },
+  {
+   "id": "x11",
+   "kind": "find first",
+   "question": "In which town were the brakes of the first bicycles too weak, and what has its committee decided?",
+   "complete": false,
+   "cells": 1,
+   "right": 0,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Fernbank",
+     "column": "decision",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "The brakes of the first bicycles were too weak in Fernbank [D07]. The committee has not yet decided on a specific action regarding this issue [Not found].",
+   "error": "",
+   "tasks": [
+    "In which town were the Brakes of the Brakes too weak, and what has its committee decided?",
+    "In which town were the First bicycles of the First bicycles too weak, and what has its committee decided?"
+   ],
+   "good": [
+    {
+     "place": "Brakes",
+     "claim": "In Fernbank, the brakes of the first bicycles were too weak.",
+     "source": "D07",
+     "quote": "It opened later than promised, because the brakes of the first bicycles were too weak."
+    },
+    {
+     "place": "First bicycles",
+     "claim": "The First bicycles were too weak.",
+     "source": "D07",
+     "quote": "It opened later than promised, because the brakes of the first bicycles were too weak."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Brakes",
+     "claim": "The Brakes of the Brakes were too weak in Juniper Hill.",
+     "source": "D38",
+     "quote": "",
+     "why": "the quote is not in the document"
+    },
+    {
+     "place": "Brakes",
+     "claim": "The Brakes of the Brakes were too weak in Dellwater.",
+     "source": "D47",
+     "quote": "",
+     "why": "the quote is not in the document"
+    },
+    {
+     "place": "Brakes",
+     "claim": "The Brakes of the Brakes were too weak in Inverlow.",
+     "source": "D61",
+     "quote": "",
+     "why": "the quote is not in the document"
+    },
+    {
+     "place": "Brakes",
+     "claim": "The Brakes of the Brakes were too weak in Lowbridge.",
+     "source": "D37",
+     "quote": "",
+     "why": "the quote is not in the document"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 6290,
+     "tokens": 166
+    },
+    {
+     "node": "research",
+     "ms": 131555,
+     "tokens": 2984,
+     "goal": "In which town were the Brakes of the Brakes too weak, and what has its committee decided?"
+    },
+    {
+     "node": "research",
+     "ms": 182846,
+     "tokens": 2575,
+     "goal": "In which town were the First bicycles of the First bicycles too weak, and what has its committee decided?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 4
+    },
+    {
+     "node": "write",
+     "ms": 8579,
+     "tokens": 297
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 6022,
+   "seconds": 197.7
+  },
+  {
+   "id": "x12",
+   "kind": "find first",
+   "question": "In one town a flood damaged the store room. How many e-bikes are on the road there, and what share did the region pay?",
+   "complete": false,
+   "cells": 2,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dellwater",
+     "column": "subsidy",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "There are 84 e-bikes on the road in Dellwater, and the region paid a share of 0.7 million pounds. [D53] [D28]\nA flood damaged the store room in Dellwater. [D09]\nThe specific share percentage paid by the region is not known.",
+   "error": "",
+   "tasks": [
+    "In one town a flood damaged the store room. How many e-bikes are on the road there, and what share did the region pay?"
+   ],
+   "good": [
+    {
+     "place": "Dellwater",
+     "claim": "Dellwater fits: A flood damaged the store room.",
+     "source": "D09",
+     "quote": "It opened later than promised, because a flood damaged the store room."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "In one town a flood damaged the store room.",
+     "source": "D09",
+     "quote": "It opened later than promised, because a flood damaged the store room."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "How many e-bikes are on the road there?",
+     "source": "D53",
+     "quote": "On the last day of the year 84 e-bikes were on the road in Dellwater."
+    },
+    {
+     "place": "Dellwater",
+     "claim": "What share did the region pay?",
+     "source": "D28",
+     "quote": "The budget is 0.7 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5173,
+     "tokens": 158
+    },
+    {
+     "node": "find",
+     "ms": 37923,
+     "tokens": 1291
+    },
+    {
+     "node": "research",
+     "ms": 42184,
+     "tokens": 1135,
+     "goal": "In one town a flood damaged the store room. How many e-bikes are on the road there, and what share did the region pay?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 14046,
+     "tokens": 459
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 3043,
+   "seconds": 99.3
+  },
+  {
+   "id": "x13",
+   "kind": "find first",
+   "question": "Roll On runs hire schemes in several towns. What did each of them cost in the end?",
+   "complete": true,
+   "cells": 3,
+   "right": 3,
+   "wrong": 0,
+   "sourced": 3,
+   "rows": [
+    {
+     "town": "Birchley",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Fernbank",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Roll On's hire schemes in Birchley, Fernbank, and Lowbridge cost 1.3 million, 1.6 million, and 2.4 million pounds respectively. [D63], [D68], [D01]\n\nThe budget for the Lowbridge scheme was 2.0 million pounds. [D52]\n\nA local source claims the Lowbridge scheme cost 5.0 million pounds. [D71]",
+   "error": "",
+   "tasks": [
+    "Roll On runs hire schemes in several towns. What did each of them cost in the end?",
+    "Roll On runs hire schemes in several towns. What did each of them cost in the end?",
+    "Roll On runs hire schemes in several towns. What did each of them cost in the end?"
+   ],
+   "good": [
+    {
+     "place": "Birchley",
+     "claim": "Birchley fits: Roll On runs hire schemes in several towns.",
+     "source": "D20",
+     "quote": "Roll On will run the hire scheme in Birchley."
+    },
+    {
+     "place": "Fernbank",
+     "claim": "Fernbank fits: Roll On runs hire schemes in several towns.",
+     "source": "D62",
+     "quote": "Roll On will run the hire scheme in Fernbank."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "Lowbridge fits: Roll On runs hire schemes in several towns.",
+     "source": "D52",
+     "quote": "Roll On will run the hire scheme in Lowbridge."
+    },
+    {
+     "place": "Birchley",
+     "claim": "The hire scheme in Birchley cost 1.3 million pounds.",
+     "source": "D63",
+     "quote": "In the end it cost 1.3 million pounds."
+    },
+    {
+     "place": "Fernbank",
+     "claim": "The hire scheme in Fernbank cost 1.6 million pounds.",
+     "source": "D68",
+     "quote": "In the end it cost 1.6 million pounds."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The hire scheme in Lowbridge cost 2.4 million pounds.",
+     "source": "D01",
+     "quote": "In the end it cost 2.4 million pounds."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The budget for the hire scheme in Lowbridge was 2.0 million pounds.",
+     "source": "D52",
+     "quote": "The budget is 2.0 million pounds."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "At least one source claims the scheme in Lowbridge cost 5.0 million pounds.",
+     "source": "D71",
+     "quote": "At the market people say that the scheme has swallowed 5.0 million pounds."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Fernbank",
+     "claim": "The hire scheme in Birchley cost 1.3 million pounds.",
+     "source": "D63",
+     "quote": "In the end it cost 1.3 million pounds.",
+     "why": "the document is not about Fernbank"
+    },
+    {
+     "place": "Fernbank",
+     "claim": "The hire scheme in Ashcombe cost 2.1 million pounds.",
+     "source": "D51",
+     "quote": "In the end it cost 2.1 million pounds.",
+     "why": "the document is not about Fernbank"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5220,
+     "tokens": 151
+    },
+    {
+     "node": "find",
+     "ms": 32373,
+     "tokens": 1073
+    },
+    {
+     "node": "research",
+     "ms": 199722,
+     "tokens": 2948,
+     "goal": "Roll On runs hire schemes in several towns. What did each of them cost in the end?"
+    },
+    {
+     "node": "research",
+     "ms": 136808,
+     "tokens": 2899,
+     "goal": "Roll On runs hire schemes in several towns. What did each of them cost in the end?"
+    },
+    {
+     "node": "research",
+     "ms": 170206,
+     "tokens": 2963,
+     "goal": "Roll On runs hire schemes in several towns. What did each of them cost in the end?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 2
+    },
+    {
+     "node": "write",
+     "ms": 22837,
+     "tokens": 749
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 10783,
+   "seconds": 367.5
+  },
+  {
+   "id": "x14",
+   "kind": "find first",
+   "question": "What is the latest decision of the committee in the town whose app could not take payments?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The latest decision of the committee in Cranmoor is to leave the e-bike fleet as it is [D55]. This town is identified as the one whose app could not take payments [D23].",
+   "error": "",
+   "tasks": [
+    "What is the latest decision of the committee in the town whose app could not take payments?"
+   ],
+   "good": [
+    {
+     "place": "Cranmoor",
+     "claim": "Cranmoor fits: The town whose app could not take payments.",
+     "source": "D23",
+     "quote": "The hire scheme in Cranmoor opened in July 2025. It opened later than promised, because the app could not take payments."
+    },
+    {
+     "place": "Cranmoor",
+     "claim": "The latest decision of the committee in Cranmoor is to leave the e-bike fleet as it is.",
+     "source": "D55",
+     "quote": "It decided to leave the fleet as it is."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5076,
+     "tokens": 149
+    },
+    {
+     "node": "find",
+     "ms": 37932,
+     "tokens": 1276
+    },
+    {
+     "node": "research",
+     "ms": 94048,
+     "tokens": 2854,
+     "goal": "What is the latest decision of the committee in the town whose app could not take payments?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 9946,
+     "tokens": 339
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 4618,
+   "seconds": 147.0
+  },
+  {
+   "id": "x15",
+   "kind": "changed later",
+   "question": "How many e-bikes does Cranmoor have on the road?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Cranmoor has 275 e-bikes on the road according to the latest erratum, though an earlier report stated 312 [D65], [D54].",
+   "error": "",
+   "tasks": [
+    "How many e-bikes does Cranmoor have on the road?"
+   ],
+   "good": [
+    {
+     "place": "Cranmoor",
+     "claim": "Cranmoor fits: Cranmoor is a location known for having e-bikes on the road.",
+     "source": "D54",
+     "quote": "At the end of December Cranmoor had 312 e-bikes on the road."
+    },
+    {
+     "place": "Cranmoor",
+     "claim": "Cranmoor has 275 e-bikes on the road.",
+     "source": "D65",
+     "quote": "On the last day of the year it was 275."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5623,
+     "tokens": 152
+    },
+    {
+     "node": "find",
+     "ms": 24284,
+     "tokens": 831
+    },
+    {
+     "node": "research",
+     "ms": 89656,
+     "tokens": 2674,
+     "goal": "How many e-bikes does Cranmoor have on the road?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 9393,
+     "tokens": 323
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 3980,
+   "seconds": 129.0
+  },
+  {
+   "id": "x16",
+   "kind": "changed later",
+   "question": "How many rides a day do the e-bikes in Eastmere make on average?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Eastmere",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The e-bikes in Eastmere make an average of 870 rides per day based on the corrected data [D66], though an earlier report incorrectly stated 1020 rides [D60]. The figure of 870 is confirmed as the accurate average for Eastmere's fleet [D66].",
+   "error": "",
+   "tasks": [
+    "How many rides a day do the e-bikes in Eastmere make on average?"
+   ],
+   "good": [
+    {
+     "place": "Eastmere",
+     "claim": "Eastmere fits: The question asks for the number of rides per day made by e-bikes located in Eastmere.",
+     "source": "D60",
+     "quote": "They were hired 1020 times a day on average."
+    },
+    {
+     "place": "Eastmere",
+     "claim": "The e-bikes in Eastmere are hired 870 times a day on average.",
+     "source": "D66",
+     "quote": "The average is 870."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5958,
+     "tokens": 160
+    },
+    {
+     "node": "find",
+     "ms": 20949,
+     "tokens": 783
+    },
+    {
+     "node": "research",
+     "ms": 28469,
+     "tokens": 923,
+     "goal": "How many rides a day do the e-bikes in Eastmere make on average?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 11321,
+     "tokens": 346
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 2212,
+   "seconds": 66.7
+  },
+  {
+   "id": "x17",
+   "kind": "changed later",
+   "question": "What was the real cost of the hire scheme in Kelstow?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Kelstow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The real cost of the hire scheme in Kelstow was 1.9 million pounds [D04]. This figure corrects an earlier error regarding the total amount involved in the scheme [D04]. The correction was published as an erratum on 2026-05-04 [D04].",
+   "error": "",
+   "tasks": [
+    "What was the real cost of the hire scheme in Kelstow?"
+   ],
+   "good": [
+    {
+     "place": "Kelstow",
+     "claim": "The real cost of the hire scheme in Kelstow was 1.9 million pounds.",
+     "source": "D04",
+     "quote": "One bill had slipped behind a cupboard, and the right sum is 1.9 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [
+    "numbers that are not in the findings: 04, 05, 2026"
+   ],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5266,
+     "tokens": 147
+    },
+    {
+     "node": "research",
+     "ms": 87987,
+     "tokens": 2767,
+     "goal": "What was the real cost of the hire scheme in Kelstow?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 9760,
+     "tokens": 282
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 12263,
+     "tokens": 389
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 3585,
+   "seconds": 115.3
+  },
+  {
+   "id": "x18",
+   "kind": "changed later",
+   "question": "Will Ashcombe order more e-bikes?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Ashcombe will order more e-bikes, having already selected Pedalworks and placed an order for 240 units [D58]. However, the specific decision to order additional units beyond this initial batch before 2028 is not explicitly confirmed in the provided findings [D43].",
+   "error": "",
+   "tasks": [
+    "Will Ashcombe order more e-bikes?"
+   ],
+   "good": [
+    {
+     "place": "",
+     "claim": "Ashcombe will order more e-bikes.",
+     "source": "D19",
+     "quote": "It decided to order further e-bikes."
+    },
+    {
+     "place": "",
+     "claim": "Ashcombe has chosen a company and ordered 240 e-bikes.",
+     "source": "D58",
+     "quote": "The hire scheme in Ashcombe goes to Pedalworks. The town orders 240 e-bikes."
+    },
+    {
+     "place": "",
+     "claim": "Ashcombe decided to order no e-bikes before 2028.",
+     "source": "D43",
+     "quote": "It decided to order no e-bikes before 2028."
+    },
+    {
+     "place": "",
+     "claim": "Ashcombe will order more e-bikes.",
+     "source": "D58",
+     "quote": "The town orders 240 e-bikes."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5442,
+     "tokens": 147
+    },
+    {
+     "node": "find",
+     "ms": 42,
+     "tokens": 0
+    },
+    {
+     "node": "research",
+     "ms": 112463,
+     "tokens": 3082,
+     "goal": "Will Ashcombe order more e-bikes?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 13729,
+     "tokens": 463
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 3692,
+   "seconds": 131.7
+  },
+  {
+   "id": "x19",
+   "kind": "changed later",
+   "question": "What is going to happen to the e-bikes in Inverlow?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Inverlow",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The e-bike scheme in Inverlow was cancelled on June 24, 2026, and the fleet is now left as it is [D25]. Previously, a decision to close the scheme and sell the bikes was made on February 11, 2026 [D61]. By the end of December 2025, there were 71 e-bikes in operation [D70]. The Free Wheel Union was selected as the provider through a tender result dated September 2, 2024 [D57].",
+   "error": "",
+   "tasks": [
+    "What is going to happen to the e-bikes in Inverlow?"
+   ],
+   "good": [
+    {
+     "place": "Inverlow",
+     "claim": "Inverlow fits: The question asks about the future status or events concerning e-bikes located in Inverlow.",
+     "source": "D61",
+     "quote": "The committee spoke about the e-bikes for hire in Inverlow."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "Inverlow fits: The question asks about the future status or events concerning e-bikes located in Inverlow.",
+     "source": "D57",
+     "quote": "The hire scheme in Inverlow goes to Free Wheel Union."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "Inverlow fits: The question asks about the future status or events concerning e-bikes located in Inverlow.",
+     "source": "D25",
+     "quote": "The e-bikes for hire in Inverlow were on the agenda again,"
+    },
+    {
+     "place": "Inverlow",
+     "claim": "Inverlow fits: The question asks about the future status or events concerning e-bikes located in Inverlow.",
+     "source": "D70",
+     "quote": "At the end of December Inverlow had 71 e-bikes on the road."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The decision to close the e-bike scheme in Inverlow was made on February 11, 2026.",
+     "source": "D61",
+     "quote": "It decided to close the scheme and sell the e-bikes."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The decision to cancel the e-bike scheme in Inverlow was made on June 24, 2026.",
+     "source": "D25",
+     "quote": "the decision of February was cancelled. It decided to leave the fleet as it is."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The e-bike scheme in Inverlow had 71 bikes on the road by December.",
+     "source": "D70",
+     "quote": "At the end of December Inverlow had 71 e-bikes on the road."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "What is going to happen to the e-bikes in Inverlow?",
+     "source": "D25",
+     "quote": "The e-bikes for hire in Inverlow were on the agenda again, and the decision of February was cancelled. It decided to leave the fleet as it is."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Inverlow",
+     "claim": "The e-bike scheme in Inverlow was ordered on September 2, 2024.",
+     "source": "D57",
+     "quote": "Inverlow has chosen a company (tender result, 2024-09-02)",
+     "why": "the quote is not in the document"
+    }
+   ],
+   "gaps": [],
+   "problems": [
+    "numbers that are not in the findings: 2, 2024, 2025"
+   ],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 6081,
+     "tokens": 159
+    },
+    {
+     "node": "find",
+     "ms": 27169,
+     "tokens": 808
+    },
+    {
+     "node": "research",
+     "ms": 116541,
+     "tokens": 3189,
+     "goal": "What is going to happen to the e-bikes in Inverlow?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 1
+    },
+    {
+     "node": "write",
+     "ms": 28880,
+     "tokens": 916
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 33556,
+     "tokens": 1077
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 6149,
+   "seconds": 212.2
+  },
+  {
+   "id": "x20",
+   "kind": "rumour",
+   "question": "How many of the e-bikes in Dellwater can people really use?",
+   "complete": false,
+   "cells": 1,
+   "right": 0,
+   "wrong": 1,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "service",
+     "state": "wrong",
+     "source_ok": false
+    }
+   ],
+   "report": "Only about 40 of the e-bikes in Dellwater are reported to be functional [D09]. This figure comes from a local news report dated 2025-11-08 where a person in the queue made this claim [D09].",
+   "error": "",
+   "tasks": [
+    "How many of the e-bikes in Dellwater can people really use?"
+   ],
+   "good": [
+    {
+     "place": "Dellwater",
+     "claim": "Only about: Dellwater",
+     "source": "D09",
+     "quote": "Somebody in the queue claimed that only 40 e-bikes really work."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [
+    "numbers that are not in the findings: 08, 11, 2025"
+   ],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5458,
+     "tokens": 151
+    },
+    {
+     "node": "research",
+     "ms": 141491,
+     "tokens": 3358,
+     "goal": "How many of the e-bikes in Dellwater can people really use?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 8491,
+     "tokens": 251
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    },
+    {
+     "node": "write",
+     "ms": 10690,
+     "tokens": 347
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 4107,
+   "seconds": 166.1
+  },
+  {
+   "id": "x21",
+   "kind": "rumour",
+   "question": "How much money did Lowbridge spend on its hire scheme?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Lowbridge",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The hire scheme in Lowbridge cost 2.4 million pounds according to the auditor's letter [D01], though local news claims it has swallowed 5.0 million pounds [D71]. The original budget was set at 2.0 million pounds [D52].",
+   "error": "",
+   "tasks": [
+    "How much money did Lowbridge spend on its hire scheme?"
+   ],
+   "good": [
+    {
+     "place": "Lowbridge",
+     "claim": "Lowbridge fits: Lowbridge's hire scheme",
+     "source": "D71",
+     "quote": "hire an e-bike in Lowbridge"
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "Lowbridge fits: Lowbridge's hire scheme",
+     "source": "D52",
+     "quote": "Roll On will run the hire scheme in Lowbridge"
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "Lowbridge fits: Lowbridge's hire scheme",
+     "source": "D37",
+     "quote": "e-bikes for hire in Lowbridge"
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "Lowbridge fits: Lowbridge's hire scheme",
+     "source": "D06",
+     "quote": "On the last day of the year 251 e-bikes were on the road in Lowbridge"
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The hire scheme in Lowbridge cost 2.4 million pounds.",
+     "source": "D01",
+     "quote": "In the end it cost 2.4 million pounds."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "The budget for the hire scheme in Lowbridge was 2.0 million pounds.",
+     "source": "D52",
+     "quote": "The budget is 2.0 million pounds."
+    },
+    {
+     "place": "Lowbridge",
+     "claim": "People say that the scheme has swallowed 5.0 million pounds.",
+     "source": "D71",
+     "quote": "At the market people say that the scheme has swallowed 5.0 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 4585,
+     "tokens": 137
+    },
+    {
+     "node": "find",
+     "ms": 33960,
+     "tokens": 991
+    },
+    {
+     "node": "research",
+     "ms": 145301,
+     "tokens": 3741,
+     "goal": "How much money did Lowbridge spend on its hire scheme?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 17621,
+     "tokens": 616
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 5485,
+   "seconds": 201.5
+  },
+  {
+   "id": "x22",
+   "kind": "rumour",
+   "question": "How many times a day are the e-bikes in Ashcombe hired?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The e-bikes in Ashcombe are hired an average of 610 times a day [D18], though one local source claims the number is no more than 90 times a day [D26].",
+   "error": "",
+   "tasks": [
+    "How many times a day are the e-bikes in Ashcombe hired?"
+   ],
+   "good": [
+    {
+     "place": "Ashcombe",
+     "claim": "The e-bikes in Ashcombe are hired 610 times a day on average.",
+     "source": "D18",
+     "quote": "They were hired 610 times a day on average."
+    },
+    {
+     "place": "Ashcombe",
+     "claim": "The e-bikes in Ashcombe are hired no more than 90 times a day.",
+     "source": "D26",
+     "quote": "A taxi driver believes that there are no more than 90 rides a day."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 5392,
+     "tokens": 150
+    },
+    {
+     "node": "research",
+     "ms": 36233,
+     "tokens": 1030,
+     "goal": "How many times a day are the e-bikes in Ashcombe hired?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 9643,
+     "tokens": 322
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 1502,
+   "seconds": 51.3
+  },
+  {
+   "id": "x23",
+   "kind": "not known",
+   "question": "Compare the final cost of the hire schemes in Hartsea, Inverlow and Juniper Hill.",
+   "complete": true,
+   "cells": 3,
+   "right": 3,
+   "wrong": 0,
+   "sourced": 3,
+   "rows": [
+    {
+     "town": "Hartsea",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Inverlow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The final cost of the hire scheme in Hartsea is not known, while Inverlow cost 0.9 million pounds and Juniper Hill cost 3.0 million pounds. [D46] [D50] [D13]\nAlthough a budget of 0.6 million pounds was set aside for Inverlow, the final expenditure reached 0.9 million pounds. [D57] [D50]",
+   "error": "",
+   "tasks": [
+    "Compare the final cost of the hire schemes in Hartsea.",
+    "Compare the final cost of the hire schemes in Inverlow.",
+    "Compare the final cost of the hire schemes in Juniper Hill."
+   ],
+   "good": [
+    {
+     "place": "Hartsea",
+     "claim": "The final cost of the hire scheme in Hartsea is not known.",
+     "source": "D46",
+     "quote": "We cannot say yet what the hire scheme in Hartsea has cost."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The final cost of the hire scheme in Inverlow is 0.9 million pounds.",
+     "source": "D50",
+     "quote": "In the end it cost 0.9 million pounds."
+    },
+    {
+     "place": "Inverlow",
+     "claim": "The council has set aside 0.6 million pounds for the hire scheme in Inverlow.",
+     "source": "D57",
+     "quote": "The council has set aside 0.6 million pounds for it."
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The final cost of the hire scheme in Juniper Hill is 3.0 million pounds.",
+     "source": "D13",
+     "quote": "In the end it cost 3.0 million pounds."
+    }
+   ],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 6324,
+     "tokens": 166
+    },
+    {
+     "node": "research",
+     "ms": 196501,
+     "tokens": 3147,
+     "goal": "Compare the final cost of the hire schemes in Hartsea."
+    },
+    {
+     "node": "research",
+     "ms": 124960,
+     "tokens": 2807,
+     "goal": "Compare the final cost of the hire schemes in Inverlow."
+    },
+    {
+     "node": "research",
+     "ms": 171246,
+     "tokens": 3056,
+     "goal": "Compare the final cost of the hire schemes in Juniper Hill."
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 0
+    },
+    {
+     "node": "write",
+     "ms": 16636,
+     "tokens": 516
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 9692,
+   "seconds": 319.2
+  },
+  {
+   "id": "x24",
+   "kind": "not known",
+   "question": "How often are the e-bikes in Juniper Hill and in Gorsefield hired per day?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Juniper Hill",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Gorsefield",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The number of e-bikes hired per day in Juniper Hill is not known because the counter was broken [D21]. The e-bikes in Gorsefield are hired 455 times a day on average [D03].",
+   "error": "",
+   "tasks": [
+    "How often are the e-bikes in Juniper Hill hired per day?",
+    "How often are the e-bikes in Gorsefield hired per day?"
+   ],
+   "good": [
+    {
+     "place": "Juniper Hill",
+     "claim": "The number of e-bikes hired per day is not known.",
+     "source": "D21",
+     "quote": "The rides were not counted, because the counter was broken."
+    },
+    {
+     "place": "Gorsefield",
+     "claim": "The e-bikes in Gorsefield are hired 455 times a day on average.",
+     "source": "D03",
+     "quote": "They were hired 455 times a day on average."
+    }
+   ],
+   "bad": [
+    {
+     "place": "Juniper Hill",
+     "claim": "The e-bikes in Juniper Hill were hired 730 times a day on average.",
+     "source": "D40",
+     "quote": "They were hired 730 times a day on average.",
+     "why": "the document is not about Juniper Hill"
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The e-bikes in Juniper Hill were hired 455 times a day on average.",
+     "source": "D03",
+     "quote": "They were hired 455 times a day on average.",
+     "why": "the document is not about Juniper Hill"
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The e-bikes in Juniper Hill were hired 540 times a day on average.",
+     "source": "D54",
+     "quote": "They were hired 540 times a day on average.",
+     "why": "the document is not about Juniper Hill"
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The e-bikes in Juniper Hill were hired 610 times a day on average.",
+     "source": "D18",
+     "quote": "They were hired 610 times a day on average.",
+     "why": "the document is not about Juniper Hill"
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The e-bikes in Juniper Hill were hired 870 times a day on average.",
+     "source": "D66",
+     "quote": "The average is 870.",
+     "why": "the document is not about Juniper Hill"
+    },
+    {
+     "place": "Juniper Hill",
+     "claim": "The e-bikes in Juniper Hill were hired 1020 times a day on the best day of the year.",
+     "source": "D66",
+     "quote": "We wrote that the e-bikes in Eastmere were hired 1020 times a day. That was the best day of the year.",
+     "why": "the document is not about Juniper Hill"
+    }
+   ],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "plan",
+     "ms": 6112,
+     "tokens": 164
+    },
+    {
+     "node": "research",
+     "ms": 167773,
+     "tokens": 3300,
+     "goal": "How often are the e-bikes in Juniper Hill hired per day?"
+    },
+    {
+     "node": "research",
+     "ms": 65666,
+     "tokens": 907,
+     "goal": "How often are the e-bikes in Gorsefield hired per day?"
+    },
+    {
+     "node": "check",
+     "ms": 0,
+     "tokens": 0,
+     "refused": 6
+    },
+    {
+     "node": "write",
+     "ms": 10007,
+     "tokens": 328
+    },
+    {
+     "node": "proofread",
+     "ms": 0,
+     "tokens": 0
+    }
+   ],
+   "tokens": 4699,
+   "seconds": 183.9
+  }
+ ]
+}

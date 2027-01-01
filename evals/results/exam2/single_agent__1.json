@@ -1,0 +1,1076 @@
+{
+ "system": "single_agent",
+ "model": "qwen3.5:4b",
+ "seed": 1,
+ "temperature": 0.7,
+ "rows": [
+  {
+   "id": "x01",
+   "kind": "compare",
+   "question": "What did the hire schemes in Ashcombe, Birchley, Eastmere and Gorsefield cost in the end?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Birchley",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Eastmere",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Gorsefield",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Here is the answer to your question:\nThe hire schemes in Ashcombe, Birchley, Eastmere and Gorsefield cost £2.1 million, £1.3 million, £3.3 million and £1.5 million respectively [D51][D63][D34][D41].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 45523,
+     "tokens": 1854,
+     "searches": 1
+    }
+   ],
+   "tokens": 1854,
+   "seconds": 45.7
+  },
+  {
+   "id": "x02",
+   "kind": "compare",
+   "question": "How many e-bikes were ordered and how many are on the road in Cranmoor, Fernbank and Juniper Hill?",
+   "complete": true,
+   "cells": 6,
+   "right": 6,
+   "wrong": 0,
+   "sourced": 6,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Cranmoor",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Fernbank",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Fernbank",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "planned",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The e-bike orders and numbers on the road for each town are as follows:\n\n**Cranmoor:** The town ordered **320** e-bikes [D22]. On the last day of 2025, **275** e-bikes were on the road [D65], correcting an earlier figure of 312 from summer [D65].\n\n**Fernbank:** The town ordered **130** e-bikes [D62]. On the last day of 2025, **97** e-bikes were on the road [D24].\n\n**Juniper Hill:** The town ordered **350** e-bikes [D32]. On the last day of 2025, **318** e-bikes were on the road [D21].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 226488,
+     "tokens": 5488,
+     "searches": 6
+    }
+   ],
+   "tokens": 5488,
+   "seconds": 226.5
+  },
+  {
+   "id": "x03",
+   "kind": "compare",
+   "question": "How often are the e-bikes hired on an average day in Birchley, Dellwater, Eastmere, Kelstow and Lowbridge? Where is it the most?",
+   "complete": true,
+   "cells": 5,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 5,
+   "rows": [
+    {
+     "town": "Birchley",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dellwater",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Eastmere",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kelstow",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Birchley average: 485 [D15]\nDellwater average: 195 [D53]\nEastmere average: 870 [D66]\nKelstow average: 365 [D59]\nLowbridge average: 590 [D06]\n\nIt is most frequent in Eastmere.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 40062,
+     "tokens": 1791,
+     "searches": 1
+    }
+   ],
+   "tokens": 1791,
+   "seconds": 40.1
+  },
+  {
+   "id": "x04",
+   "kind": "compare",
+   "question": "When did the hire of e-bikes open in Ashcombe, Fernbank, Hartsea and Inverlow?",
+   "complete": false,
+   "cells": 4,
+   "right": 0,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Fernbank",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Hartsea",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Inverlow",
+     "column": "start_real",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "I can provide some information about the e-bike hire schemes in these towns, but I do not have information on when they opened.\n\n- Ashcombe: The scheme was chosen by Pedalworks [D58].\n- Fernbank: The scheme was chosen by Roll On [D62].\n- Hartsea: The scheme was chosen by Pedalworks [D05], but the committee decided to order no e-bikes before 2028 [D12].\n- Inverlow: The scheme was chosen by Free Wheel Union [D57].\n\nThe documents are tender results dated 2024-09-02 and a committee meeting from 2026-02-11, but neither states the opening date. As these documents are plans/tenders rather than records of an event, the opening date is not known.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 50698,
+     "tokens": 1961,
+     "searches": 1
+    }
+   ],
+   "tokens": 1961,
+   "seconds": 50.7
+  },
+  {
+   "id": "x05",
+   "kind": "compare",
+   "question": "Which share of the cost did the region carry in Cranmoor, Dellwater, Juniper Hill and Lowbridge?",
+   "complete": true,
+   "cells": 4,
+   "right": 4,
+   "wrong": 0,
+   "sourced": 4,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dellwater",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "subsidy",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Cranmoor: 40% [D16]\nDellwater: 50% [D44]\nJuniper Hill: 22% [D13]\nLowbridge: 33% [D01]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 140168,
+     "tokens": 4098,
+     "searches": 4
+    }
+   ],
+   "tokens": 4098,
+   "seconds": 140.2
+  },
+  {
+   "id": "x06",
+   "kind": "compare",
+   "question": "Compare the budget and the real cost of the hire schemes in Dellwater, Inverlow and Kelstow.",
+   "complete": true,
+   "cells": 6,
+   "right": 6,
+   "wrong": 0,
+   "sourced": 6,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "cost_plan",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Dellwater",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Inverlow",
+     "column": "cost_plan",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Inverlow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kelstow",
+     "column": "cost_plan",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kelstow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "**The real final costs of the hire schemes exceed the planned budgets in all three towns.** [D45][D04][D50]\n\n- **Dellwater**: The budget was 0.7 million pounds, but the auditor confirmed the final cost was 0.8 million pounds. [D28][D44]\n- **Inverlow**: The council set aside 0.6 million pounds, but the auditor stated the scheme ended up costing 0.9 million pounds. [D57][D50]\n- **Kelstow**: The council planned for 1.4 million pounds, yet an erratum corrected the final cost from 1.6 to 1.9 million pounds. [D64][D04][D45]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 115798,
+     "tokens": 3541,
+     "searches": 3
+    }
+   ],
+   "tokens": 3541,
+   "seconds": 115.8
+  },
+  {
+   "id": "x07",
+   "kind": "compare",
+   "question": "What have the committees of Birchley, Fernbank, Hartsea, Kelstow and Lowbridge decided about the e-bikes?",
+   "complete": true,
+   "cells": 5,
+   "right": 5,
+   "wrong": 0,
+   "sourced": 5,
+   "rows": [
+    {
+     "town": "Birchley",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Fernbank",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Hartsea",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Kelstow",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Lowbridge",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "All five towns - Birchley, Fernbank, Hartsea, Kelstow and Lowbridge - have had their Transport committees meet on 11 February 2026 to decide on e-bikes for hire. The decisions were:\n\n- Birchley ordered further e-bikes with a car park fee increase of 35 pence [D08]\n- Fernbank decided to close the scheme and sell the e-bikes, with a car park fee increase of 11 pence [D56]\n- Hartsea decided to order no e-bikes before 2028, with a car park fee increase of 31 pence [D12]\n- Kelstow decided to order no e-bikes before 2028, with a car park fee increase of 24 pence [D42]\n- Lowbridge decided to close the scheme and sell the e-bikes, with a car park fee increase of 14 pence [D37]\n\nAll committee minutes were from February 11, 2026. A tender result from September 2024 had previously chosen companies for each town (Roll On for Birchley and Lowbridge, Pedalworks for Hartsea, City Spokes for Kelstow), but the February 2026 committee minutes represent the most recent decisions that beat the earlier plans.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 234357,
+     "tokens": 15173,
+     "searches": 5
+    }
+   ],
+   "tokens": 15173,
+   "seconds": 234.4
+  },
+  {
+   "id": "x08",
+   "kind": "compare",
+   "question": "Why did the hire schemes in Cranmoor, Eastmere, Juniper Hill and Kelstow open late?",
+   "complete": false,
+   "cells": 4,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "late",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Eastmere",
+     "column": "late",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "late",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Kelstow",
+     "column": "late",
+     "state": "missing",
+     "source_ok": true
+    }
+   ],
+   "report": "There are no open hire schemes in Juniper Hill or Kelstow; therefore, they cannot be described as opening late. [D02], [D31] and [D13]\n\nThe Cranmoor hire scheme opened late because its app could not take payments. [D23]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 41129,
+     "tokens": 1828,
+     "searches": 1
+    }
+   ],
+   "tokens": 1828,
+   "seconds": 41.1
+  },
+  {
+   "id": "x09",
+   "kind": "find first",
+   "question": "City Spokes runs the hire scheme of one town. What did it cost in the end, and how many e-bikes are on the road there?",
+   "complete": false,
+   "cells": 2,
+   "right": 0,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Kelstow",
+     "column": "cost_final",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Kelstow",
+     "column": "service",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "- **Lowbridge**: The hire scheme cost £2.4 million in the end [D01].\n- **Ashcombe**: The hire scheme cost £2.1 million in the end [D51].\n- **Eastmere**: The hire scheme cost £3.3 million in the end [D34].\n- **Birchley**: The hire scheme cost £1.3 million in the end [D63].\n- **Cranmoor**: The hire scheme cost £3.4 million in the end [D16].\n\nThe number of e-bikes on the road is not known as it is not mentioned in the documents.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 47549,
+     "tokens": 1937,
+     "searches": 1
+    }
+   ],
+   "tokens": 1937,
+   "seconds": 47.5
+  },
+  {
+   "id": "x10",
+   "kind": "find first",
+   "question": "How often are the e-bikes hired on an average day in the towns where Free Wheel Union runs the scheme?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "rides",
+     "state": "right",
+     "source_ok": false
+    },
+    {
+     "town": "Inverlow",
+     "column": "rides",
+     "state": "right",
+     "source_ok": false
+    }
+   ],
+   "report": "Average daily hires were: Inverlow, 130 times; Dellwater, 195 times; Eastmere, 870 times. [D70], [D53], [D66]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 64687,
+     "tokens": 3650,
+     "searches": 2
+    }
+   ],
+   "tokens": 3650,
+   "seconds": 64.7
+  },
+  {
+   "id": "x11",
+   "kind": "find first",
+   "question": "In which town were the brakes of the first bicycles too weak, and what has its committee decided?",
+   "complete": false,
+   "cells": 1,
+   "right": 0,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Fernbank",
+     "column": "decision",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "In Fernbank, the brakes of the first bicycles were too weak [D07].\nThe committee in Fernbank has decided nothing specific beyond opening the hire scheme in August 2025 [D07].\nOther towns like Hartsea and Lowbridge had delays due to different reasons such as company choice or road works [D05, D71].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 41121,
+     "tokens": 1819,
+     "searches": 1
+    }
+   ],
+   "tokens": 1819,
+   "seconds": 41.1
+  },
+  {
+   "id": "x12",
+   "kind": "find first",
+   "question": "In one town a flood damaged the store room. How many e-bikes are on the road there, and what share did the region pay?",
+   "complete": false,
+   "cells": 2,
+   "right": 0,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "service",
+     "state": "missing",
+     "source_ok": false
+    },
+    {
+     "town": "Dellwater",
+     "column": "subsidy",
+     "state": "missing",
+     "source_ok": false
+    }
+   ],
+   "report": "Based on the library search results, I did not find any document mentioning a town where a flood damaged a store room. The search returned documents about e-bike hire schemes in five different towns (Birchley, Dellwater, Juniper Hill, Hartsea, and Cranmoor), but none of these mention floods or damaged store rooms.\n\nTherefore, the number of e-bikes on the road and the region's payment share for a town affected by a flood are not known from the library.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 43722,
+     "tokens": 1864,
+     "searches": 1
+    }
+   ],
+   "tokens": 1864,
+   "seconds": 43.7
+  },
+  {
+   "id": "x13",
+   "kind": "find first",
+   "question": "Roll On runs hire schemes in several towns. What did each of them cost in the end?",
+   "complete": false,
+   "cells": 3,
+   "right": 0,
+   "wrong": 3,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Birchley",
+     "column": "cost_final",
+     "state": "wrong",
+     "source_ok": false
+    },
+    {
+     "town": "Fernbank",
+     "column": "cost_final",
+     "state": "wrong",
+     "source_ok": false
+    },
+    {
+     "town": "Lowbridge",
+     "column": "cost_final",
+     "state": "wrong",
+     "source_ok": false
+    }
+   ],
+   "report": "In the end, the costs were as follows: Birchley cost 1.2 million pounds; Fernbank cost 1.1 million pounds; Lowbridge cost 2.0 million pounds; and Dellwater cost 0.7 million pounds.\n[D20]\n[D62]\n[D52]\n[D28]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 37446,
+     "tokens": 1710,
+     "searches": 1
+    }
+   ],
+   "tokens": 1710,
+   "seconds": 37.4
+  },
+  {
+   "id": "x14",
+   "kind": "find first",
+   "question": "What is the latest decision of the committee in the town whose app could not take payments?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The latest decision is from the Transport committee of Cranmoor on 2026-02-11. The committee decided to leave the fleet as it is. [D55]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 67772,
+     "tokens": 3769,
+     "searches": 2
+    }
+   ],
+   "tokens": 3769,
+   "seconds": 67.8
+  },
+  {
+   "id": "x15",
+   "kind": "changed later",
+   "question": "How many e-bikes does Cranmoor have on the road?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Cranmoor",
+     "column": "service",
+     "state": "right",
+     "source_ok": false
+    }
+   ],
+   "report": "[Cranmoor currently has 275 e-bikes on the road as of year-end 2025, though earlier reports in late 2024 or early 2025 mentioned 312 e-bikes due to a seasonal peak. All other figures remain consistent with the latest available data.]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 38633,
+     "tokens": 1736,
+     "searches": 1
+    }
+   ],
+   "tokens": 1736,
+   "seconds": 38.6
+  },
+  {
+   "id": "x16",
+   "kind": "changed later",
+   "question": "How many rides a day do the e-bikes in Eastmere make on average?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Eastmere",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Eastmere e-bikes make an average of 870 rides a day. [D66]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 34654,
+     "tokens": 1680,
+     "searches": 1
+    }
+   ],
+   "tokens": 1680,
+   "seconds": 34.7
+  },
+  {
+   "id": "x17",
+   "kind": "changed later",
+   "question": "What was the real cost of the hire scheme in Kelstow?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Kelstow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The real cost of the hire scheme in Kelstow was 1.9 million pounds, corrected from an initial report stating 1.6 million pounds [D45][D04].\n\n[1.9 million pounds] [D04]\n[38 percent regional share] [D45]\n[26 thousand pounds store room rent] [D45]\n[693 thousand pounds playground cost] [D45]\n[920 receipts reviewed] [D45]\n[7 people interviewed] [D45]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 44511,
+     "tokens": 1836,
+     "searches": 1
+    }
+   ],
+   "tokens": 1836,
+   "seconds": 44.5
+  },
+  {
+   "id": "x18",
+   "kind": "changed later",
+   "question": "Will Ashcombe order more e-bikes?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "decision",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "No. Ashcombe has cancelled its e-bike order and will not buy any before 2028 [D43].\n\n[D58] E-bikes for hire: Ashcombe has chosen a company (tender result, 2024-09-02)\nThe town orders 240 e-bikes. The council has set aside 1.8 million pounds for it. Half an hour will cost 2 pounds, and students pay half.\n\n[D43] Transport committee of Ashcombe, 24 June 2026 (committee minutes, 2026-06-24)\nThe e-bikes for hire in Ashcombe were on the agenda again, and the decision of February was cancelled. It decided to order no e-bikes before 2028.\n\n[D19] Transport committee of Ashcombe, 11 February 2026 (committee minutes, 2026-02-11)\nThe committee spoke about the e-bikes for hire in Ashcombe. It decided to order further e-bikes. The chair closed the meeting after 105 minutes.\n\n[D18] Pedalworks in Ashcombe: our first year (yearly review, 2026-01-30)\nAt the end of December Ashcombe had 228 e-bikes on the road. They were hired 610 times a day on average. The workshop mended 557 flat tyres.\n\n[D05] E-bikes for hire: Hartsea has chosen a company (tender result, 2024-09-02)\nPedalworks will run the hire scheme in Hartsea. There will be 23 docking stations, most of them near schools and shops. The town orders 280 e-bikes.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 66843,
+     "tokens": 2099,
+     "searches": 1
+    }
+   ],
+   "tokens": 2099,
+   "seconds": 66.8
+  },
+  {
+   "id": "x19",
+   "kind": "changed later",
+   "question": "What is going to happen to the e-bikes in Inverlow?",
+   "complete": false,
+   "cells": 1,
+   "right": 0,
+   "wrong": 1,
+   "sourced": 0,
+   "rows": [
+    {
+     "town": "Inverlow",
+     "column": "decision",
+     "state": "wrong",
+     "source_ok": true
+    }
+   ],
+   "report": "For Inverlow, the future of its e-bike scheme has changed due to conflicting council decisions:\n- The council originally planned to order 75 e-bikes and hire them via Free Wheel Union in September 2024 [D57].\n- A transport committee meeting in February 2026 decided to close the scheme and sell the e-bikes [D61].\n- However, a subsequent meeting in June 2026 cancelled that decision and ordered the fleet be left as is [D25].\n- As of January 2026, Free Wheel Union was operating the service with 71 bikes on the road [D70].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 46591,
+     "tokens": 1858,
+     "searches": 1
+    }
+   ],
+   "tokens": 1858,
+   "seconds": 46.6
+  },
+  {
+   "id": "x20",
+   "kind": "rumour",
+   "question": "How many of the e-bikes in Dellwater can people really use?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Dellwater",
+     "column": "service",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "**84** e-bikes can really be used in Dellwater on any given day; **195** times a day they are hired, but **60 percent** of customers live in the town itself [D53].\n\nThe tender specified **90** e-bikes were ordered, but one local report claimed only **40** actually work due to damage or failure [D28][D09].\n\nAn audit from **2026-01-30** states **84** e-bikes were on the road at year-end, while a news report from **2025-11-08** suggested only **40** really work [D53][D09].\n\n[The number of usable e-bikes in Dellwater is 84 according to the latest review, though earlier reports suggest fewer may be functional.]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 48427,
+     "tokens": 1853,
+     "searches": 1
+    }
+   ],
+   "tokens": 1853,
+   "seconds": 48.4
+  },
+  {
+   "id": "x21",
+   "kind": "rumour",
+   "question": "How much money did Lowbridge spend on its hire scheme?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Lowbridge",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "The audit of the hire scheme in Lowbridge states that it cost 2.4 million pounds. This is confirmed by a tender result from September 2, 2024, which listed the budget as 2.0 million pounds for ordering 260 e-bikes. The auditor's letter from March 16, 2026, provides the final cost figure of 2.4 million pounds.\n\n[2.4 million pounds] [D01]\n[2.0 million pounds budget] [D52]",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 44662,
+     "tokens": 1851,
+     "searches": 1
+    }
+   ],
+   "tokens": 1851,
+   "seconds": 44.7
+  },
+  {
+   "id": "x22",
+   "kind": "rumour",
+   "question": "How many times a day are the e-bikes in Ashcombe hired?",
+   "complete": true,
+   "cells": 1,
+   "right": 1,
+   "wrong": 0,
+   "sourced": 1,
+   "rows": [
+    {
+     "town": "Ashcombe",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "At least one daily hire is recorded for e-bikes in Ashcombe, according to a document dated 2026-01-30 which states that the e-bikes were hired 610 times a day on average [D18].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 37732,
+     "tokens": 1722,
+     "searches": 1
+    }
+   ],
+   "tokens": 1722,
+   "seconds": 37.7
+  },
+  {
+   "id": "x23",
+   "kind": "not known",
+   "question": "Compare the final cost of the hire schemes in Hartsea, Inverlow and Juniper Hill.",
+   "complete": true,
+   "cells": 3,
+   "right": 3,
+   "wrong": 0,
+   "sourced": 3,
+   "rows": [
+    {
+     "town": "Hartsea",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Inverlow",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Juniper Hill",
+     "column": "cost_final",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "**The final cost of the hire schemes are: Hartsea £2.2 million (budget) [D05]; Inverlow £0.9 million [D50]; Juniper Hill £3.0 million [D13].**\n\n- Hartsea's tender result states a budget of 2.2 million pounds but the auditor could not confirm the final cost in March 2026 [D05, D46].\n- Inverlow's final cost is confirmed as 0.9 million pounds by the auditor [D50].\n- Juniper Hill's final cost is confirmed as 3.0 million pounds by the auditor [D13].\n\n**Report:**\n\nThe final costs are: Hartsea (unknown, budget £2.2m) [D05], Inverlow (£0.9m) [D50], and Juniper Hill (£3.0m) [D13].\n\n- Hartsea's final cost is unknown as of March 2026 [D46].\n- Inverlow's final cost was £0.9 million pounds [D50].\n- Juniper Hill's final cost was £3.0 million pounds [D13].",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 127401,
+     "tokens": 3656,
+     "searches": 3
+    }
+   ],
+   "tokens": 3656,
+   "seconds": 127.4
+  },
+  {
+   "id": "x24",
+   "kind": "not known",
+   "question": "How often are the e-bikes in Juniper Hill and in Gorsefield hired per day?",
+   "complete": true,
+   "cells": 2,
+   "right": 2,
+   "wrong": 0,
+   "sourced": 2,
+   "rows": [
+    {
+     "town": "Juniper Hill",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    },
+    {
+     "town": "Gorsefield",
+     "column": "rides",
+     "state": "right",
+     "source_ok": true
+    }
+   ],
+   "report": "Blue Saddle, the operator for both Juniper Hill and Gorsefield, reports different e-bike rental frequencies per day.\n\nIn Juniper Hill, the exact daily rental frequency is not known because the counter was broken in 2026, so rides were not counted (source [D21]). In contrast, the yearly review for Gorsefield states that e-bikes were hired an average of 455 times a day (source [D03]).\n\nThe data for Juniper Hill is incomplete, while the figure for Gorsefield is explicitly stated as 455 hires per day on average.",
+   "error": "",
+   "tasks": [],
+   "good": [],
+   "bad": [],
+   "gaps": [],
+   "problems": [],
+   "path": [
+    {
+     "node": "agent",
+     "ms": 70706,
+     "tokens": 2518,
+     "searches": 2
+    }
+   ],
+   "tokens": 2518,
+   "seconds": 70.7
+  }
+ ]
+}
