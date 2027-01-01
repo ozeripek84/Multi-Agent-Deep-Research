@@ -72,7 +72,7 @@ SAY = {  # column -> words that count as the right answer
     "decision": {
         "expand": ["more electric buses", "buy more", "expand", "additional"],
         "pause": ["no further", "two years", "pause", "not to buy", "no more"],
-        "keep": ["present number", "keep", "current number"],
+        "keep": ["present number", "keep", "current number", "maintain", "current fleet"],
         "stop": ["end the programme", "sell"],
     },
     "late": {
@@ -115,5 +115,7 @@ def cells(question: tuple) -> list[dict]:
                 say = [str(value)] + ([str(int(value))] if str(value).endswith(".0") else [])
             sources = [d["id"] for d in DATA["documents"][town] if d["kind"] in KIND[column]]
             never = WRONG_NOW.get((town, column), [])
-            out.append({"town": town, "column": column, "say": say, "never": never, "sources": sources})
+            out.append(
+                {"town": town, "column": column, "value": str(value), "say": say, "never": never, "sources": sources}
+            )
     return out

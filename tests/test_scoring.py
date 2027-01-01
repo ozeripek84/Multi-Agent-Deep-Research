@@ -46,3 +46,17 @@ def test_one_sentence_about_several_towns():
 
 def test_every_town_has_a_known_operator():
     assert len({t["operator"] for t in TOWNS.values()}) == 6
+
+
+def test_one_sentence_about_a_list_of_towns():
+    report = "Alderwick, Farrowgate, and Islebrook decided to buy more buses; Brackmere buys no further ones."
+    states = {r["town"]: r["state"] for r in grade(next(q for q in TEST if q[0] == "q07"), report)["rows"]}
+    assert states["Alderwick"] == states["Farrowgate"] == states["Islebrook"] == states["Brackmere"] == "right"
+
+
+def test_a_plan_sold_as_the_result_is_wrong():
+    question = next(q for q in TEST if q[0] == "q12")
+    plan, final = TOWNS["Mossbridge"]["cost_plan"], TOWNS["Mossbridge"]["cost_final"]
+    assert grade(question, f"In Mossbridge it cost {plan} million pounds.")["wrong"] == 1
+    assert grade(question, f"Mossbridge planned {plan} million pounds, the end is not known.")["wrong"] == 0
+    assert grade(question, f"In Mossbridge it cost {final} million pounds.")["complete"]

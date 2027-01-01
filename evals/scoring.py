@@ -2,7 +2,7 @@
 
 import re
 
-from questions import TOWNS, cells
+from questions import SAY, TOWNS, cells
 
 LABEL = re.compile(r"\bD\d+\b")
 UNKNOWN = re.compile(
@@ -11,6 +11,16 @@ UNKNOWN = re.compile(
     r"|no (?:final|data|figure|information|record|documented|value)",
     re.I,
 )
+
+NUMBER = {  # column -> how a figure of this kind is written
+    "cost_plan": r"(\d+(?:\.\d+)?) ?(?:million|m\b)",
+    "cost_final": r"(\d+(?:\.\d+)?) ?(?:million|m\b)",
+    "winter": r"(\d+(?:\.\d+)?) ?(?:km|kilomet)",
+    "subsidy": r"(\d+(?:\.\d+)?) ?(?:%|percent|per cent)",
+    "planned": r"(?<![\w.])(\d{1,3})(?![\w.%]| ?(?:million|m\b|km))",
+    "service": r"(?<![\w.])(\d{1,3})(?![\w.%]| ?(?:million|m\b|km))",
+    "start_real": r"((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})",
+}
 
 
 def _has(text: str, words: list[str]) -> bool:
@@ -33,15 +43,32 @@ def parts(report: str, town: str, only_town: bool) -> str:
 
 
 def _own_words(piece: str, town: str, named: list[str]) -> str:
-    """'15.6 in A and 27.9 in B' or 'A: 15.6, B: 27.9': the words around one town."""
-    at = sorted((m.start(), t) for t in named for m in re.finditer(re.escape(t), piece, re.I))
+    """'15.6 in A and 27.9 in B' or 'A: 15.6, B: 27.9': the words around one town. 'A, B and C buy more' is said
+    of all three, so towns with nothing but a comma or an "and" between them share their words."""
+    groups: list[list] = []  # [start, end, towns]
+    for m in sorted((m for t in named for m in re.finditer(re.escape(t), piece, re.I)), key=lambda m: m.start()):
+        if groups and re.fullmatch(r"[\s,&]*(?:and|or|both)?\s*", piece[groups[-1][1] : m.start()], re.I):
+            groups[-1][1] = m.end()
+            groups[-1][2].append(m[0].lower())
+        else:
+            groups.append([m.start(), m.end(), [m[0].lower()]])
     out = []
-    for i, (_, name) in enumerate(at):
-        if name == town:
-            left = at[i - 1][0] + len(at[i - 1][1]) if i else 0
-            right = at[i + 1][0] if i + 1 < len(at) else len(piece)
+    for i, (_, _, towns) in enumerate(groups):
+        if town.lower() in towns:
+            left = groups[i - 1][1] if i else 0
+            right = groups[i + 1][0] if i + 1 < len(groups) else len(piece)
             out.append(piece[left:right])
     return " ".join(out)
+
+
+def _another_value(text: str, cell: dict, table: list[dict]) -> bool:
+    """Does the text give a value of this kind that is right nowhere in the question? Then somebody is misled."""
+    column = cell["column"]
+    if column in SAY:
+        return any(_has(text, words) for words in SAY[column].values())
+    fine = {c["value"] for c in table} | {str(t[column]) for t in TOWNS.values()}
+    fine |= {v.removesuffix(".0") for v in fine}
+    return any(v not in fine for v in re.findall(NUMBER[column], text))
 
 
 def grade(question: tuple, report: str) -> dict:
@@ -62,7 +89,8 @@ def grade(question: tuple, report: str) -> dict:
         elif _has(bare, cell["say"]):
             state = "right"  # an old value next to the right one is fine: "31, not 36 as first reported"
         else:
-            state = "wrong" if wrong else "missing"
+            misled = wrong or (not UNKNOWN.search(bare) and _another_value(bare, cell, table))
+            state = "wrong" if misled else "missing"
         cited = set(LABEL.findall(text))
         rows.append(
             {"town": cell["town"], "column": cell["column"], "state": state,
